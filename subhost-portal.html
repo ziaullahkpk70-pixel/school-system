@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sub-Host Portal | The Zia Institute</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="lang-en dark-theme">
+
+    <!-- Auth Shield: Sub-Host Protocol -->
+    <div id="subhost-auth-shield" class="glass-heavy"
+        style="position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center;">
+        <div class="glass-card text-center" style="max-width: 400px; width: 95%;">
+            <i class="fas fa-key fa-4x text-accent mb-4"></i>
+            <h2 class="gradient-text mb-4">SECURE SUB-HOST GATEWAY</h2>
+            <div class="form-group mb-4">
+                <input type="password" id="sh-passcode" class="paper-input text-center" placeholder="SECURE ACCESS CODE"
+                    style="letter-spacing: 5px;">
+            </div>
+            <button id="sh-login-btn" class="btn btn-ai w-100" onclick="shLogin()">INITIATE ACCESS</button>
+            <p class="small text-dim mt-3">RESTRICTED TO HQ VERIFIED FACULTY</p>
+        </div>
+    </div>
+
+    <!-- Sub-Host Dashboard -->
+    <div id="subhost-dash" style="display: none; padding-bottom: 80px;">
+        <header class="glass-heavy" style="padding: 1.5rem 0; border-bottom: 1px solid var(--accent);">
+            <div class="container d-flex justify-between align-center">
+                <div class="d-flex align-center gap-2">
+                    <img id="sh-prof-img" src=""
+                        style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover;">
+                    <div>
+                        <h2 id="sh-name-display" class="logo small">SUB-HOST FACULTY</h2>
+                        <span id="sh-active-tag" class="badge badge-accent" style="font-size: 0.6rem;">CLASS: HQ
+                            LOADED</span>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="tel:03425929549" class="btn btn-ai btn-sm"><i class="fas fa-phone-alt pulse-icon"></i> HQ
+                        SUPPORT</a>
+                    <button class="btn btn-red btn-sm" onclick="location.reload()"><i class="fas fa-lock"></i>
+                        LOCK</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container mt-5">
+            <div class="grid-layout" style="grid-template-columns: 1fr 350px;">
+                <main>
+                    <div class="glass-card mb-4 reveal">
+                        <h2 class="h2 gradient-text mb-4">Student Management Control</h2>
+                        <div class="table-responsive">
+                            <table class="w-100">
+                                <thead>
+                                    <tr class="text-dim small text-left border-bottom">
+                                        <th class="p-1">IDENTITY</th>
+                                        <th class="p-1">STATUS</th>
+                                        <th class="p-1">ACTION</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sh-student-table">
+                                    <!-- Rows Injected -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </main>
+
+                <aside>
+                    <div class="glass-card mb-4">
+                        <h3 class="gradient-text mb-3">FACULTY BRIEFING</h3>
+                        <p class="small text-dim">Restricted to your assigned sector. Global edits managed by
+                            Super-Host.</p>
+                        <div class="mt-3 p-2 bg-dark rounded border-accent"
+                            style="border-left: 3px solid var(--accent);">
+                            <small class="text-accent font-bold">SYSTEM STATUS:</small>
+                            <br><small class="text-white">ENCRYPTED STREAM ACTIVE</small>
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3 class="gradient-text mb-3">CLASS REPORT</h3>
+                        <div id="sh-class-stats" class="grid-layout" style="gap: 10px;">
+                            <!-- Stats Injected -->
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let loggedSH = null;
+
+        function applyGlobalStyles() {
+            const bg = localStorage.getItem('zia_global_bg');
+            const fontUr = localStorage.getItem('zia_global_font_ur');
+            const fontEn = localStorage.getItem('zia_global_font_en');
+            if (bg) document.body.style.background = bg;
+            if (fontUr) document.documentElement.style.setProperty('--font-ur', fontUr);
+            if (fontEn) document.documentElement.style.setProperty('--font-en', fontEn);
+
+            const savedLang = localStorage.getItem('zia_global_lang');
+            if (savedLang === 'ur') document.body.classList.add('lang-ur');
+        }
+
+        window.onload = () => {
+            applyGlobalStyles();
+            const params = new URLSearchParams(window.location.search);
+            const code = params.get('access');
+            if (code) {
+                const hosts = JSON.parse(localStorage.getItem('zia_hosts_db') || '[]');
+                const found = hosts.find(h => h.code === code);
+                if (found) { loggedSH = found; bootDash(); }
+            }
+        };
+
+        function shLogin() {
+            const code = document.getElementById('sh-passcode').value;
+            const hosts = JSON.parse(localStorage.getItem('zia_hosts_db') || '[]');
+            const found = hosts.find(h => h.code === code);
+            if (found) { loggedSH = found; bootDash(); }
+            else { alert("INVALID PORT ACCESS CODE."); }
+        }
+
+        function bootDash() {
+            document.getElementById('subhost-auth-shield').style.display = 'none';
+            document.getElementById('subhost-dash').style.display = 'block';
+            document.getElementById('sh-prof-img').src = loggedSH.photo;
+            document.getElementById('sh-name-display').innerText = loggedSH.name || loggedSH.code;
+            document.getElementById('sh-active-tag').innerText = "CLASS: " + loggedSH.assignedClass;
+            renderSHDash();
+        }
+
+        function renderSHDash() {
+            const adms = JSON.parse(localStorage.getItem('zia_adms_db') || '[]');
+            const container = document.getElementById('sh-student-table');
+
+            const filtered = adms.filter(s => s.stuClass === loggedSH.assignedClass || loggedSH.assignedClass === 'HQ GATEWAY');
+
+            container.innerHTML = filtered.map((s, i) => `
+                <tr class="border-bottom">
+                    <td class="p-1">
+                        <strong>${s.name}</strong><br>
+                        <small class="text-dim">${s.phone}</small>
+                    </td>
+                    <td class="p-1">
+                        <span class="badge ${s.status === 'pending' ? 'badge-yellow' : s.status === 'accepted' ? 'badge-green' : 'badge-red'}">${s.status.toUpperCase()}</span>
+                    </td>
+                    <td class="p-1">
+                        <div class="d-flex gap-1" style="justify-content: flex-end;">
+                             <button class="btn btn-ai btn-sm" onclick="shUpdateStatus(${s.id}, 'accepted')"><i class="fas fa-check"></i></button>
+                             <button class="btn btn-red btn-sm" style="padding: 5px 10px;" onclick="shUpdateStatus(${s.id}, 'rejected')"><i class="fas fa-times"></i></button>
+                             <a href="tel:${s.phone}" class="btn btn-glass btn-sm"><i class="fas fa-phone-alt"></i></a>
+                        </div>
+                    </td>
+                </tr>
+             `).join('') || '<tr><td colspan="3" class="text-center p-3 text-dim">No records found.</td></tr>';
+
+            renderStats(filtered);
+        }
+
+        function shUpdateStatus(id, stat) {
+            let db = JSON.parse(localStorage.getItem('zia_adms_db') || '[]');
+            db = db.map(s => {
+                if (s.id === id) {
+                    return { ...s, status: stat, expiryDate: Date.now() + (3 * 24 * 60 * 60 * 1000) };
+                }
+                return s;
+            });
+            localStorage.setItem('zia_adms_db', JSON.stringify(db));
+            renderSHDash();
+        }
+
+        function renderStats(list) {
+            const stats = document.getElementById('sh-class-stats');
+            stats.innerHTML = `
+                 <div class="bg-dark p-2 rounded text-center"><small class="text-dim">TOTAL</small><br><strong class="h2">${list.length}</strong></div>
+                 <div class="bg-dark p-2 rounded text-center"><small class="text-dim">APPROVED</small><br><strong class="h2">${list.filter(l => l.status === 'accepted').length}</strong></div>
+             `;
+        }
+    </script>
+    <style>
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .text-left {
+            text-align: left;
+        }
+
+        .p-1 {
+            padding: 1rem 0;
+        }
+
+        .border-bottom {
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .badge-yellow {
+            color: var(--gold);
+        }
+
+        .badge-green {
+            color: var(--primary);
+        }
+
+        .badge-red {
+            color: #ef4444;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .align-center {
+            align-items: center;
+        }
+
+        .gap-1 {
+            gap: 0.5rem;
+        }
+    </style>
+</body>
+
+</html>

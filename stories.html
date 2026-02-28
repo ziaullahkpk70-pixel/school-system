@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Hub | The Zia Institute</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="lang-en dark-theme">
+
+    <header>
+        <div class="container d-flex justify-between align-center">
+            <a href="index.html" class="logo">THE ZIA INSTITUTE</a>
+            <nav id="global-nav">
+                <ul class="nav-links">
+                    <li><a href="index.html" data-en="Home" data-ur="ہوم">Home</a></li>
+                    <li><a href="stories.html" class="active" data-en="Stories Hub" data-ur="کہانیوں کا مرکز">Stories
+                            Hub</a></li>
+                    <li><a href="teacher-portal.html" data-en="Faculty" data-ur="اساتذہ">Faculty</a></li>
+                    <li><a href="gallery.html" data-en="Gallery" data-ur="گیلری">Gallery</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switch d-flex gap-1">
+                <button onclick="setLang('en')" class="btn-glass p-1-2">EN</button>
+                <button onclick="setLang('ur')" class="btn-glass p-1-2">اردو</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h1 class="h1 gradient-text" data-en="HQ Knowledge Hub" data-ur="مرکزی علمی مرکز">HQ Knowledge Hub</h1>
+                <p class="text-dim" data-en="AI-driven research, stories, and scholarly articles."
+                    data-ur="اے آئی سے تیار کردہ تحقیق، کہانیاں اور علمی مضامین۔">AI-driven research, stories, and
+                    scholarly articles.</p>
+            </div>
+
+            <div class="grid-layout mb-5" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));"
+                id="stories-grid">
+                <!-- Stories Injected -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Detailed Story Modal -->
+    <div id="story-reader" class="glass-heavy"
+        style="position:fixed; inset:0; z-index:10001; display:none; overflow-y:auto; padding: 50px 0;">
+        <div class="container">
+            <div class="glass-card" style="max-width: 800px; margin: 0 auto; position: relative;">
+                <button onclick="closeReader()" class="btn btn-glass"
+                    style="position:absolute; top: 20px; right: 20px;"><i class="fas fa-times"></i> BACK</button>
+                <div id="reader-content" class="p-4">
+                    <!-- Read content here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.onload = () => {
+            applyGlobalStyles();
+            renderStories();
+        };
+
+        function renderStories() {
+            const db = JSON.parse(localStorage.getItem('zia_stories_db') || '[]');
+            const grid = document.getElementById('stories-grid');
+            if (db.length === 0) {
+                grid.innerHTML = '<div class="glass-card text-center p-5 w-100"><p>The repository is currently being updated by AI educators.</p></div>';
+                return;
+            }
+
+            grid.innerHTML = db.map((s, idx) => `
+                <div class="glass-card reveal" style="animation-delay: ${idx * 0.1}s">
+                    <div class="badge badge-ai mb-2">${s.category || 'GENERAL'}</div>
+                    <h3 class="mb-2">${s.title}</h3>
+                    <p class="text-dim small mb-4">${s.body.substring(0, 100)}...</p>
+                    <button class="btn btn-glass btn-sm w-100" onclick="readFull(${idx})">READ FULL ARTICLE</button>
+                </div>
+            `).join('');
+
+            // Trigger reveals
+            document.querySelectorAll('.reveal').forEach((el, i) => {
+                setTimeout(() => el.classList.add('active'), i * 150);
+            });
+        }
+
+        function readFull(idx) {
+            const db = JSON.parse(localStorage.getItem('zia_stories_db') || '[]');
+            const story = db[idx];
+            const reader = document.getElementById('story-reader');
+            const content = document.getElementById('reader-content');
+
+            content.innerHTML = `
+                <div class="text-center mb-4">
+                    <span class="badge badge-ai">${story.category}</span>
+                    <h1 class="gradient-text h2 mt-2">${story.title}</h1>
+                    <small class="text-dim">PUBLISHED BY HQ: ${story.date}</small>
+                </div>
+                <div class="mt-4" style="line-height: 1.8; font-size: 1.1rem; color: #eee;">
+                    ${story.body}
+                </div>
+            `;
+            reader.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeReader() {
+            document.getElementById('story-reader').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function applyGlobalStyles() {
+            const bg = localStorage.getItem('zia_global_bg');
+            const fontUr = localStorage.getItem('zia_global_font_ur');
+            const fontEn = localStorage.getItem('zia_global_font_en');
+            const lang = localStorage.getItem('zia_global_lang');
+
+            if (bg) document.body.style.background = bg;
+            if (fontUr) document.documentElement.style.setProperty('--font-ur', fontUr);
+            if (fontEn) document.documentElement.style.setProperty('--font-en', fontEn);
+            if (lang === 'ur') {
+                document.body.classList.add('lang-ur');
+                document.querySelectorAll('[data-en]').forEach(el => el.innerText = el.getAttribute('data-ur'));
+            }
+        }
+
+        function setLang(l) {
+            localStorage.setItem('zia_global_lang', l);
+            location.reload();
+        }
+    </script>
+</body>
+
+</html>

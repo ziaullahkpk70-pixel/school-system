@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Story Generator | Zia Institute</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="lang-en dark-theme">
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Zia AI Stories</a>
+            <nav class="nav-links">
+                <li><a href="index.html">Main Website</a></li>
+                <li><a href="admission.html">Join Us</a></li>
+            </nav>
+            <button id="lang-btn-stories" class="lang-toggle-btn btn btn-glass btn-sm">اردو</button>
+        </div>
+    </header>
+
+    <div class="container section-padding" style="margin-top: 80px;">
+        <!-- Generating View -->
+        <div id="gen-view" class="text-center">
+            <div class="ai-loader mb-3">
+                <i class="fas fa-brain fa-6x glow-text text-accent"></i>
+            </div>
+            <h2 id="gen-title" class="gradient-text h2 mb-2" data-en="AI is Crafting Your Story..."
+                data-ur="اے آئی آپ کی کہانی تیار کر رہا ہے...">AI is Crafting Your Story...</h2>
+            <div class="loader-bar"
+                style="width: 300px; height: 10px; background: var(--glass-border); border-radius: 50px; margin: 0 auto; overflow: hidden;">
+                <div id="progress"
+                    style="width: 0%; height: 100%; background: var(--primary); transition: width 0.3s ease-out;"></div>
+            </div>
+            <p id="gen-status" class="mt-2 text-dim" data-en="Fetching scientific facts & historical data..."
+                data-ur="سائنسی حقائق اور تاریخی ڈیٹا اکٹھا کیا جا رہا ہے...">Fetching scientific facts & historical
+                data...</p>
+        </div>
+
+        <!-- Result View -->
+        <div id="story-result" class="reveal mt-2" style="display: none;">
+            <div class="glass-card story-viewer">
+                <div class="story-header mb-3"
+                    style="display: flex; justify-content: space-between; align-items: center;">
+                    <span id="story-cat-badge" class="badge">Scientific</span>
+                    <button class="btn btn-outline btn-sm" onclick="location.reload()" data-en="Generate New"
+                        data-ur="نئی کہانی بنائیں">Generate New</button>
+                </div>
+                <h1 id="res-title" class="mb-2">The Quantum Mystery</h1>
+                <div class="story-body lead" id="res-content" style="font-size: 1.25rem;">
+                    <!-- Story content will load here -->
+                </div>
+                <!-- AI Moderation Verification -->
+                <div class="mt-5 pt-3"
+                    style="border-top: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: space-between;">
+                    <div class="ai-status">
+                        <span class="dot dot-green"></span>
+                        <span data-en="Verified by Zia Content Moderator AI"
+                            data-ur="ضیاء کنٹینٹ ماڈریٹر اے آئی سے تصدیق شدہ">Verified by Zia Content Moderator
+                            AI</span>
+                    </div>
+                    <button class="btn btn-glass btn-sm" onclick="window.print()">Download as PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const cat = params.get('cat') || 'children';
+
+        const storiesData = {
+            children: [
+                {
+                    title_en: "The Secret Map of Kindness", title_ur: "نیکی کا خفیہ نقشہ",
+                    content_en: "Once in the heart of Zia Forest, a group of curious children discovered a map that didn't lead to gold, but to the smiles of elders. Through acts of kindness, they learned that the greatest treasure is the bond we share with humanity.",
+                    content_ur: "ایک بار ضیاء کے جنگل کے دل میں، متجسس بچوں کے ایک گروپ نے ایک نقشہ دریافت کیا جو سونے کی طرف نہیں، بلکہ بزرگوں کی مسکراہٹوں کی طرف لے جاتا تھا۔ نیکی کے کاموں کے ذریعے، انہوں نے سیکھا کہ سب سے بڑا خزانہ وہ رشتہ ہے جو ہم انسانیت کے ساتھ بانٹتے ہیں۔"
+                }
+            ],
+            academic: [
+                {
+                    title_en: "The Library of Great Thinkers", title_ur: "عظیم مفکرین کی لائبریری",
+                    content_en: "In ancient times, a seeker entered a library where the books spoke the wisdom of centuries. Every page taught a lesson: Knowledge isn't just about reading; it's about applying and sharing with the world to create light.",
+                    content_ur: "قدیم زمانے میں، ایک طالب علم ایک ایسی لائبریری میں داخل ہوا جہاں کتابیں صدیوں کی حکمت بولتی تھیں۔ ہر صفحے نے ایک سبق سکھایا: علم صرف پڑھنے کا نام نہیں ہے؛ یہ روشنی پیدا کرنے کے لیے دنیا کے ساتھ لاگو کرنے اور بانٹنے کا نام ہے۔"
+                }
+            ],
+            scientific: [
+                {
+                    title_en: "Beyond the Event Horizon", title_ur: "خلا کی گہرائیوں میں",
+                    content_en: "AI exploration of the Black Holes reveals that laws of physics might change, but the thirst for exploration remains constant. From stars to quantum particles, the universe is a playground of laws waiting to be understood.",
+                    content_ur: "بلیک ہولز کی اے آئی کی تلاش سے پتہ چلتا ہے کہ فزکس کے قوانین بدل سکتے ہیں، لیکن تلاش کی پیاس مستقل رہتی ہے۔ ستاروں سے کوانٹم ذرات تک، کائنات قوانین کا ایک کھیل کا میدان ہے جس کے سمجھنے کا انتظار ہے۔"
+                }
+            ]
+        };
+
+        // Engine simulation
+        let prog = 0;
+        const bar = document.getElementById('progress');
+        const interval = setInterval(() => {
+            prog += Math.random() * 20;
+            if (prog >= 100) {
+                prog = 100;
+                clearInterval(interval);
+                showStory();
+            }
+            bar.style.width = prog + '%';
+        }, 500);
+
+        function showStory() {
+            document.getElementById('gen-view').style.display = 'none';
+            document.getElementById('story-result').style.display = 'block';
+
+            const storySet = storiesData[cat] || storiesData.children;
+            const item = storySet[0];
+
+            const isUr = document.body.classList.contains('lang-ur');
+            document.getElementById('res-title').innerText = isUr ? item.title_ur : item.title_en;
+            document.getElementById('res-content').innerText = isUr ? item.content_ur : item.content_en;
+            document.getElementById('story-cat-badge').innerText = cat.toUpperCase();
+        }
+
+        // Language toggle
+        document.getElementById('lang-btn-stories').onclick = () => {
+            const body = document.body;
+            body.classList.toggle('lang-en');
+            body.classList.toggle('lang-ur');
+            showStory();
+        };
+
+    </script>
+    <style>
+        .story-viewer {
+            border-top: 5px solid var(--accent);
+        }
+
+        .glow-text {
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: scale(0.9);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</body>
+
+</html>

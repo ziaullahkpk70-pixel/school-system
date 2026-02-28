@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Registration | Zia AI Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="lang-en dark-theme">
+    <header>
+        <div class="container nav-container">
+            <div class="logo"><a href="index.html" class="logo">Teacher Portal</a></div>
+            <nav class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Admin Portal</a></li>
+            </nav>
+            <button id="lang-btn-t" class="lang-toggle">اردو</button>
+        </div>
+    </header>
+
+    <div class="container section-padding" style="margin-top: 80px;">
+        <!-- Registration Form -->
+        <div id="form-container" class="glass-card" style="max-width: 800px; margin: 0 auto;">
+            <div class="text-center mb-2">
+                <h1 class="gradient-text" data-en="Teacher Registration Form" data-ur="ٹیچر رجسٹریشن فارم">Teacher
+                    Registration Form</h1>
+                <p data-en="Join our elite faculty with AI-driven recruitment."
+                    data-ur="اے آئی سے چلنے والی بھرتی کے ساتھ ہماری فیکلٹی میں شامل ہوں۔">Join our elite faculty with
+                    AI-driven recruitment.</p>
+            </div>
+
+            <form id="teacher-form">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label data-en="Full Name" data-ur="مکمل نام">Full Name *</label>
+                        <input type="text" id="t-name" placeholder="Full Name" required class="glass-input">
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Qualification" data-ur="تعلیم">Qualification *</label>
+                        <input type="text" id="t-edu" placeholder="e.g. MS CS, PhD" required class="glass-input">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label data-en="Phone Number" data-ur="فون نمبر">Phone Number *</label>
+                        <input type="tel" id="t-phone" placeholder="+92 300 0000000" required class="glass-input">
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Subject / Expertise" data-ur="مضمون / مہارت">Subject / Expertise *</label>
+                        <select id="t-subject" required class="glass-input">
+                            <option value="">Select Domain</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Artificial Intelligence">Artificial Intelligence</option>
+                            <option value="Mathematics">Mathematics</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Experience (Years)" data-ur="تجربہ (سال)">Experience (Years) *</label>
+                    <input type="number" id="t-exp" placeholder="e.g. 5" required class="glass-input">
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mt-2" data-en="Get AI Verification Code"
+                    data-ur="ویریفیکیشن کوڈ حاصل کریں">Get AI Verification Code</button>
+            </form>
+        </div>
+
+        <!-- OTP Modal -->
+        <div id="otp-modal" class="modal-overlay"
+            style="display: none; position: fixed; inset:0; background: rgba(2,6,23,0.95); z-index: 5000; align-items: center; justify-content: center;">
+            <div class="glass-card text-center" style="max-width: 500px; padding: 50px; border-color: var(--accent);">
+                <div class="otp-container">
+                    <h2 data-en="Faculty Security Check" data-ur="فیکلٹی سیکیورٹی چیک">Faculty Security Check</h2>
+                    <p class="text-muted" data-en="Enter the 6-digit teacher verification code."
+                        data-ur="ٹیچر ویریفیکیشن کے 6 ہندسے درج کریں۔">Enter the 6-digit teacher verification code.</p>
+
+                    <div id="display-otp-t" class="otp-code-box" style="color: var(--accent);">000000</div>
+
+                    <div class="timer-circle" id="timer-t">30</div>
+
+                    <div class="form-group mt-2">
+                        <input type="number" id="input-otp-t" placeholder="6-Digit OTP" class="glass-input text-center"
+                            style="font-size: 1.5rem;">
+                    </div>
+
+                    <button id="verify-t" class="btn btn-primary w-100" data-en="Submit Application"
+                        data-ur="درخواست جمع کریں">Submit Application</button>
+                    <button id="cancel-t" class="btn btn-outline w-100 mt-2">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div id="success-view-t" class="glass-card text-center reveal"
+            style="display: none; max-width: 600px; margin: 0 auto; border-top: 5px solid var(--accent);">
+            <i class="fas fa-handshake fa-4x text-accent mb-2"></i>
+            <h2 data-en="Registration Received!" data-ur="رجسٹریشن موصول ہو گئی!">Registration Received!</h2>
+            <p class="text-muted mb-2">Professor, your data is now being evaluated by the Super Host. You will be
+                notified of your recruitment status via Email.</p>
+            <div class="status-indicator-box mb-2">
+                <span class="ai-light light-yellow"></span> <span data-en="Recruitment Status: PENDING"
+                    data-ur="بھرتی کی صورتحال: پینڈنگ">Recruitment Status: PENDING</span>
+            </div>
+            <button onclick="window.location.href='index.html'" class="btn btn-outline" data-en="Back to Home"
+                data-ur="ہوم پر واپس جائیں">Back to Home</button>
+        </div>
+    </div>
+
+    <script>
+        const body = document.body;
+        document.getElementById('lang-btn-t').onclick = () => {
+            const isEng = body.classList.contains('lang-en');
+            body.classList.toggle('lang-en');
+            body.classList.toggle('lang-ur');
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.innerText = isEng ? el.getAttribute('data-ur') : el.getAttribute('data-en');
+            });
+        };
+
+        let generatedOTP = "";
+        let timer = 30;
+        let timerInt = null;
+        let pendingTeacher = null;
+
+        document.getElementById('teacher-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            pendingTeacher = {
+                id: Date.now(),
+                name: document.getElementById('t-name').value,
+                edu: document.getElementById('t-edu').value,
+                phone: document.getElementById('t-phone').value,
+                subject: document.getElementById('t-subject').value,
+                status: 'pending',
+                role: 'teacher'
+            };
+
+            generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+            document.getElementById('display-otp-t').innerText = generatedOTP;
+            document.getElementById('otp-modal').style.display = 'flex';
+
+            timer = 30;
+            document.getElementById('timer-t').innerText = timer;
+            clearInterval(timerInt);
+            timerInt = setInterval(() => {
+                timer--;
+                document.getElementById('timer-t').innerText = timer;
+                if (timer <= 0) {
+                    clearInterval(timerInt);
+                    alert('Session Expired!');
+                    document.getElementById('otp-modal').style.display = 'none';
+                }
+            }, 1000);
+        });
+
+        document.getElementById('verify-t').onclick = () => {
+            if (document.getElementById('input-otp-t').value === generatedOTP) {
+                // Save to Teachers DB (Simulated)
+                const teachers = JSON.parse(localStorage.getItem('zia_teachers_db') || '[]');
+                teachers.push(pendingTeacher);
+                localStorage.setItem('zia_teachers_db', JSON.stringify(teachers));
+
+                // Also Add to Master Admission/Request List for Super Host
+                const master = JSON.parse(localStorage.getItem('zia_adms_db') || '[]');
+                master.push({ ...pendingTeacher, stuClass: 'Faculty-' + pendingTeacher.subject }); // Re-use same DB structure
+                localStorage.setItem('zia_adms_db', JSON.stringify(master));
+
+                document.getElementById('otp-modal').style.display = 'none';
+                document.getElementById('form-container').style.display = 'none';
+                document.getElementById('success-view-t').style.display = 'block';
+                clearInterval(timerInt);
+            } else { alert('Incorrect Code!'); }
+        };
+
+        document.getElementById('cancel-t').onclick = () => {
+            document.getElementById('otp-modal').style.display = 'none';
+            clearInterval(timerInt);
+        };
+    </script>
+</body>
+
+</html>

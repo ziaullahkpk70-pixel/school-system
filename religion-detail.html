@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Beliefs | The Zia Institute</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="lang-en dark-theme">
+
+    <header id="global-nav">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Belief Systems Library</a>
+            <button id="lang-btn-page" class="btn btn-ai btn-sm">اردو</button>
+            <a href="index.html" class="btn btn-glass btn-sm">Home</a>
+        </div>
+    </header>
+
+    <div class="container" style="padding: 120px 0;">
+        <div id="rel-hero" class="rel-detail-hero reveal mb-5">
+            <div id="hero-overlay" class="text-left" style="padding: 60px;">
+                <i id="rel-icon" class="fa-4x mb-3 text-primary"></i>
+                <h1 id="rel-title" class="glow-text h1" style="color: white; border: none;">Religion Insight</h1>
+                <p id="rel-tagline" class="text-dim h2"></p>
+            </div>
+        </div>
+
+        <div class="book-page reveal" style="margin-top: -80px; position: relative; z-index: 10;">
+            <div id="rel-content" class="grid-layout" style="margin-top: 50px;">
+                <!-- Dynamically Build Sections -->
+            </div>
+
+            <div class="disclaimer mt-5 p-4 glass-card"
+                style="border-left: 5px solid var(--primary); background: rgba(255,255,255,0.02);">
+                <h3 data-en="Ethical Values & Inter-faith Harmony" data-ur="اخلاقی اقدار اور بین المذاہب ہم آہنگی">
+                    Ethical Values & Inter-faith Harmony</h3>
+                <p class="small text-muted"
+                    data-en="Our educational mission promotes global tolerance by highlighting the universal message of peace and mutual respect found in world religions."
+                    data-ur="ہمارا تعلیمی مشن عالمی مذاہب میں پائے جانے والے امن اور باہمی احترام کے آفاقی پیغام کو اجاگر کرتے ہوئے عالمی رواداری کو فروغ دیتا ہے۔">
+                    Our educational mission promotes global tolerance by highlighting the universal message of peace and
+                    mutual respect found in world religions.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Buy/Contact Widget -->
+    <div class="contact-buy-widget">
+        <div class="buy-card">
+            <i class="fas fa-shopping-cart fa-2x text-primary"></i>
+            <p class="small" data-en="Contact to buy this website"
+                data-ur="اس ویب سائٹ کو خریدنے کے لیے ہم سے رابطہ کریں">Contact to buy this website</p>
+            <a href="tel:03425929549" class="call-btn"><i class="fas fa-phone"></i></a>
+            <p style="font-size: 0.8rem; font-weight: 800; color: #fff;">0342 5929549</p>
+            <p class="small text-muted" style="font-size: 0.7rem;" data-en="Calls Only. No WhatsApp or Chat."
+                data-ur="یہ نمبر صرف کال کے لیے ہے۔ واٹس ایپ یا دیگر پلیٹ فارمز پر جواب نہیں دیا جائے گا۔">Calls Only.
+                No WhatsApp or Chat.</p>
+        </div>
+    </div>
+
+    <script>
+        const content = {
+            islam: {
+                title: { en: "Islam (Universal Peace)", ur: "اسلام (عالمگیر امن)" },
+                tagline: { en: "Monotheism, Prophethood, and Global Ethics", ur: "توحید، رسالت اور عالمگیر اخلاقیات" },
+                icon: "fas fa-kaaba",
+                color: "#10b981",
+                bg: "https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=1920&q=80",
+                sections: [
+                    { h: { en: "The Core Blueprint", ur: "بنیادی خاکہ" }, p: { en: "Islam promotes absolute monotheism (Tawhid) and provides a blueprint for a just society based on charity, prayers, and fasting. It emphasizes that the truest superiority lies in piety and character.", ur: "اسلام توحید کی تبلیغ کرتا ہے اور خیرات، نماز اور روزے کی بنیاد پر عدل پر مبنی معاشرے کا خاکہ فراہم کرتا ہے۔ یہ اس بات پر زور دیتا ہے کہ حقیقی فضیلت تقویٰ اور کردار میں ہے۔" } },
+                    { h: { en: "Social Harmony", ur: "سماجی ہم آہنگی" }, p: { en: "Encourages mutual respect, social justice, and high moral standards. Islamic ethics focus on patience (Sabr) and the 'Wasat' (balanced middle) lifestyle, avoiding extremism.", ur: "باہمی احترام، سماجی انصاف اور اعلیٰ اخلاقی معیارات کی حوصلہ افزائی کرتا ہے۔ اسلامی اخلاقیات صبر اور 'وسطی' (متوازن درمیانی) طرز زندگی پر توجہ مرکوز کرتی ہیں، انتہا پسندی سے گریز کرتی ہیں۔" } },
+                    { h: { en: "History & Peace", ur: "تاریخ اور امن" }, p: { en: "Provides a vast historical heritage of science, philosophy, and humanitarian service throughout the continents.", ur: "براعظموں بھر میں سائنس، فلسفہ اور انسانی خدمت کا ایک وسیع تاریخی ورثہ فراہم کرتا ہے۔" } }
+                ]
+            },
+            christianity: {
+                title: { en: "Christianity (Faith & Love)", ur: "عیسائیت (ایمان اور محبت)" },
+                tagline: { en: "Love, Humanity, and Spiritual Grace", ur: "محبت، انسانیت اور روحانی فضل" },
+                icon: "fas fa-cross",
+                color: "#6366f1",
+                bg: "https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&fit=crop&w=1920&q=80",
+                sections: [
+                    { h: { en: "Spiritual Path", ur: "روحانی راستہ" }, p: { en: "Focuses on the teachings of Jesus Christ, prioritizing love for humanity and selfless service. It values internal transformation and ethics of forgiveness.", ur: "حضرت عیسیٰ علیہ السلام کی تعلیمات پر توجہ مرکوز کرتا ہے، جس میں انسانیت کے لیے محبت اور بے لوث خدمت کو فوقیت دی جاتی ہے۔ یہ اندرونی تبدیلی اور معافی کے اخلاق کو اہمیت دیتا ہے۔" } },
+                    { h: { en: "Global Influence", ur: "عالمی اثرات" }, p: { en: "Has significantly contributed to the development of arts, literature, and educational institutions worldwide, fostering a culture of compassion.", ur: "دنیا بھر میں فنون لطیفہ، ادب اور تعلیمی اداروں کی ترقی میں نمایاں کردار ادا کیا ہے، اور ہمدردی کی ثقافت کو فروغ دیا ہے۔" } },
+                    { h: { en: "Harmony Principle", ur: "ہم آہنگی کا اصول" }, p: { en: "Highlights 'loving thy neighbor' as a universal commandment for global peace.", ur: "عالمی امن کے لیے 'اپنے پڑوسی سے محبت' کو ایک آفاقی حکم کے طور پر اجاگر کرتا ہے۔" } }
+                ]
+            },
+            hinduism: {
+                title: { en: "Hinduism (Sanatan Dharma)", ur: "ہندومت (سنتن دھرم)" },
+                tagline: { en: "Action, Karma, and Wisdom", ur: "اعمال، کرما اور حکمت" },
+                icon: "fas fa-om",
+                color: "#f59e0b",
+                bg: "https://images.unsplash.com/photo-1514222139-b576bb5ce003?auto=format&fit=crop&w=1920&q=80",
+                sections: [
+                    { h: { en: "Philosophical Depth", ur: "فلسفیانہ گہرائی" }, p: { en: "Explores the relationship between the self (Atman) and the ultimate reality (Brahman). Concepts like Karma (action) and Dharma (duty) define a life of righteousness.", ur: "انسان (آتمان) اور حتمی حقیقت (برہمن) کے درمیان تعلق کو تلاش کرتا ہے۔ کرما (ایکشن) اور دھرم (ڈیوٹی) جیسے تصورات راست بازی کی زندگی کی تعریف کرتے ہیں۔" } },
+                    { h: { en: "Intellectual Growth", ur: "فکری ارتقاء" }, p: { en: "Features ancient scholarly works like Vedas and Upanishads that discuss existence, time, and cosmos from an analytical perspective.", ur: "اس میں قدیم علمی کام جیسے ویدوں اور اپنشدوں میں وجود، وقت اور کائنات پر ایک تجزیاتی نقطہ نظر سے بحث کی گئی ہے۔" } },
+                    { h: { en: "Universal Family", ur: "آفاقی خاندان" }, p: { en: "The concept of 'Vasudhaiva Kutumbakam' (The world is one family) serves as the foundation for inter-faith harmony.", ur: "'وسودھائیو کٹمبکم' (دنیا ایک خاندان ہے) کا تصور بین المذاہب ہم آہنگی کی بنیاد کے طور پر کام کرتا ہے۔" } }
+                ]
+            }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const rel = urlParams.get('rel') || 'islam';
+        const data = content[rel];
+
+        let currLang = localStorage.getItem('zia_global_lang') || 'en';
+
+        function updateUI() {
+            document.getElementById('rel-title').innerText = data.title[currLang];
+            document.getElementById('rel-tagline').innerText = data.tagline[currLang];
+            document.getElementById('rel-icon').className = data.icon + " fa-4x mb-3 text-primary";
+            document.getElementById('rel-icon').style.color = data.color;
+            document.getElementById('rel-hero').style.backgroundImage = `url('${data.bg}')`;
+
+            const grid = document.getElementById('rel-content');
+            grid.innerHTML = '';
+            data.sections.forEach(s => {
+                grid.innerHTML += `
+                    <div class="mb-5" style="border-bottom: 2px solid #e0e0e0; padding-bottom: 30px;">
+                        <h2 style="color: ${data.color}; border: none;">${s.h[currLang]}</h2>
+                        <p style="font-size: 1.4rem; font-weight: 300; line-height: 1.8; color: var(--paper-text); text-align: justify;">${s.p[currLang]}</p>
+                    </div>
+                `;
+            });
+
+            document.body.className = `lang-${currLang} dark-theme`;
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.innerText = currLang === 'ur' ? el.getAttribute('data-ur') : el.getAttribute('data-en');
+            });
+        }
+
+        document.getElementById('lang-btn-page').onclick = () => {
+            currLang = currLang === 'en' ? 'ur' : 'en';
+            localStorage.setItem('zia_global_lang', currLang);
+            updateUI();
+        };
+
+        if (data) updateUI();
+    </script>
+</body>
+
+</html>

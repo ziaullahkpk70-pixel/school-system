@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Exam Portal | Zia Institute</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="lang-en dark-theme">
+    <div class="container" style="margin-top: 15vh;">
+        <div class="book-page reveal text-center">
+            <h1 data-en="Active AI Examination" data-ur="اے آئی امتحان جاری ہے">Active AI Examination</h1>
+            <div id="user-info" class="badge">Validating Session...</div>
+            <div class="glass-card mt-5" style="border: 2px solid var(--primary); padding: 50px;">
+                <h2 id="q-title" data-en="Question 1: Ethical AI Foundations" data-ur="سوال 1: اے آئی کے اخلاقی پہلو">
+                    Question 1: Ethical AI Foundations</h2>
+                <div class="otp-display" id="timer">00:30</div>
+                <div class="options-list mt-3" style="display: grid; gap: 15px; text-align: left;">
+                    <button class="btn btn-glass w-100" data-en="Option A: Transparency"
+                        data-ur="آپشن اے: شفافیت">Option A: Transparency</button>
+                    <button class="btn btn-glass w-100" data-en="Option B: Secrecy" data-ur="آپشن بی: رازداری">Option B:
+                        Secrecy</button>
+                    <button class="btn btn-ai w-100" data-en="Submit AI Evaluation" data-ur="جمع کروائیں">Submit AI
+                        Evaluation</button>
+                </div>
+            </div>
+            <p class="small text-dim mt-2">Zia-Sec Engine: Monitoring eye movement & focus (Simulated)</p>
+        </div>
+    </div>
+    <script>
+        const user = JSON.parse(sessionStorage.getItem('current_exam_user'));
+        if (!user) { alert("Unauthorized Access! Returning Home."); window.location.href = 'index.html'; }
+        else { document.getElementById('user-info').innerText = "STUDENT: " + user.name + " (#" + user.id.toString().slice(-6) + ")"; }
+
+        let timeLeft = 30;
+        setInterval(() => {
+            if (timeLeft > 0) {
+                timeLeft--;
+                document.getElementById('timer').innerText = "00:" + (timeLeft < 10 ? '0' : '') + timeLeft;
+            } else {
+                alert("Exam Auto-Submitted!"); window.location.href = 'index.html';
+            }
+        }, 1000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Zia Institute | Global AI Educational Enterprise</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="lang-en dark-theme">
+
+    <!-- Administrative Entry Points -->
+    <div class="admin-trigger right" title="Super-Host Master Portal">
+        <a href="dashboard.html" class="host-badge" id="host-icon-access" style="display: none;">
+            <img id="global-super-img"
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80"
+                alt="Super Host">
+        </a>
+    </div>
+
+    <div class="admin-trigger left" title="Sub-Host Administrative Portal">
+        <a href="subhost-portal.html" class="host-badge" id="subhost-icon-access" style="display: none;">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80"
+                alt="Sub Host">
+        </a>
+    </div>
+
+    <div id="hq-briefing-bar" class="glass-heavy"
+        style="display: none; padding: 10px 0; border-bottom: 2px solid var(--primary); text-align: center; font-family: 'Space Mono', monospace; font-size: 0.8rem; letter-spacing: 2px; color: var(--gold);">
+        <i class="fas fa-bullhorn pulse-icon mr-1"></i> HQ GLOBAL BRIEFING: <span id="hq-briefing-text"></span>
+    </div>
+
+    <header>
+        <div class="container d-flex justify-between align-center">
+            <div class="d-flex align-center gap-2">
+                <a href="index.html" class="logo">THE ZIA INSTITUTE</a>
+                <div id="host-icon-access" class="host-badge" style="display: none; width: 35px; height: 35px;">
+                    <img src="" id="super-mini-photo" style="border-radius: 50%;">
+                </div>
+            </div>
+            <nav id="global-nav">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active" data-en="Home" data-ur="ہوم">Home</a></li>
+                    <li><a href="stories.html" data-en="Stories Hub" data-ur="کہانیوں کا مرکز">Stories Hub</a></li>
+                    <li><a href="teacher-portal.html" data-en="Faculty" data-ur="اساتذہ">Faculty</a></li>
+                    <li><a href="gallery.html" data-en="Gallery" data-ur="گیلری">Gallery</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switch d-flex gap-1" style="align-items: center;">
+                <button onclick="setGlobalLang('en')" class="btn-glass p-1-2">EN</button>
+                <button onclick="setGlobalLang('ur')" class="btn-glass p-1-2">اردو</button>
+                <a href="admission.html" class="btn btn-ai btn-sm" data-en="Admission" data-ur="داخلہ">Admission</a>
+            </div>
+        </div>
+        <!-- 🔔 Top Waiting List Briefing Bar -->
+        <div id="top-waiting-alert" class="glass-heavy"
+            style="padding: 10px 0; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--primary); display: none;">
+            <div class="container d-flex justify-between align-center">
+                <div class="d-flex align-center gap-1">
+                    <i class="fas fa-bell text-primary pulse-icon"></i>
+                    <span class="small font-bold" data-en="LIVE WAITING LIST:" data-ur="لائیو ویٹنگ لسٹ:">LIVE WAITING
+                        LIST:</span>
+                    <div id="top-waiting-content" class="small text-dim"></div>
+                </div>
+                <a href="waiting-list.html" class="btn btn-glass btn-sm" style="padding: 5px 15px; font-size: 0.7rem;"
+                    data-en="VIEW ALL STATUS" data-ur="تمام اسٹیٹس دیکھیں">VIEW ALL STATUS</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" style="height: 100vh;">
+            <div class="hero-slider">
+                <div class="slide active"
+                    style="background-image: url('https://images.unsplash.com/photo-1523050335102-c89b181665c3?auto=format&fit=crop&w=1920&q=80');">
+                </div>
+                <div class="slide"
+                    style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1920&q=80');">
+                </div>
+            </div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="mb-2 reveal"
+                    style="font-family: var(--font-en); font-size: 1.5rem; letter-spacing: 5px; color: var(--gold); font-weight: 300;">
+                    THE
+                    ZIA INSTITUTE</div>
+                <h1 class="gradient-text reveal h1" data-en="Enterprise AI Portal" data-ur="انٹرپرائز اے آئی پورٹل">
+                    Enterprise AI Portal</h1>
+                <p class="reveal" style="max-width: 600px; margin: 0 auto 2rem;"
+                    data-en="A global standard for intellectual dominance and advanced scholarly research."
+                    data-ur="ذہنی غلبہ اور جدید علمی تحقیق کے لیے ایک عالمی معیار۔">A global standard for intellectual
+                    dominance
+                    and advanced scholarly research.</p>
+                <div class="reveal d-flex justify-center gap-2">
+                    <a href="admission.html" class="btn btn-ai" data-en="Registration Gateway"
+                        data-ur="رجسٹریشن گیٹ وے">Registration Gateway</a>
+                    <a href="waiting-list.html" class="btn btn-glass" data-en="Portal Status"
+                        data-ur="پورٹل اسٹیٹس">Portal Status</a>
+                </div>
+            </div>
+            <!-- ✨ Aql-e-Zareen (Golden Quotes) Overlay -->
+            <div class="quote-overlay">
+                <div id="quote-display" class="quote-text active">علم کی تلاش ہر مسلمان پر فرض ہے۔</div>
+            </div>
+        </section>
+
+        <!-- Dynamic Department Showcase -->
+        <section class="section-padding bg-dark">
+            <div class="container">
+                <div class="grid-3">
+                    <div class="glass-card text-center reveal">
+                        <i class="fas fa-microchip fa-3x text-accent mb-3"></i>
+                        <h3 data-en="AI & Data Ethics" data-ur="اے آئی اور ڈیٹا اخلاقیات">AI & Data Ethics</h3>
+                        <p class="text-dim small">Global standards for machine intelligence.</p>
+                    </div>
+                    <div class="glass-card text-center reveal">
+                        <i class="fas fa-university fa-3x text-primary mb-3"></i>
+                        <h3 data-en="Academic Hub" data-ur="اکیڈمک حب">Academic Hub</h3>
+                        <p class="text-dim small">Advanced research and scholarly documentation.</p>
+                    </div>
+                    <div class="glass-card text-center reveal">
+                        <i class="fas fa-globe-asia fa-3x text-gold mb-3"></i>
+                        <h3 data-en="International Relations" data-ur="بین الاقوامی تعلقات">International Relations</h3>
+                        <p class="text-dim small">Global inclusive belief and systems study.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Corporate Expansion Info -->
+        <section class="section-padding">
+            <div class="container grid-layout" style="grid-template-columns: 1fr 1fr; align-items: center; gap: 50px;">
+                <div class="reveal">
+                    <h2 class="h1 gradient-text mb-4" data-en="Scholarly Dominance" data-ur="علمی غلبہ">Scholarly
+                        Dominance</h2>
+                    <p class="text-dim" style="line-height: 1.8;"
+                        data-en="The Zia Institute provides a high-security, AI-integrated ecosystem for educators and students across the globe. Our architecture ensures that intelligence is distributed with precision and integrity."
+                        data-ur="ضیا انسٹیٹیوٹ دنیا بھر کے اساتذہ اور طلباء کے لیے ایک اعلیٰ سیکیورٹی والا، اے آئی انٹیگریٹڈ ایکو سسٹم فراہم کرتا ہے۔ ہمارا ڈیزائن اس بات کو یقینی بناتا ہے کہ ذہانت کو درستگی اور سالمیت کے ساتھ تقسیم کیا جائے۔">
+                        The Zia Institute provides a high-security, AI-integrated ecosystem for educators and students
+                        across the globe. Our architecture ensures that intelligence is distributed with precision and
+                        integrity.</p>
+                </div>
+                <div class="glass-card reveal text-center" style="padding: 50px;">
+                    <i class="fas fa-satellite fa-5x text-primary mb-4"></i>
+                    <h4 class="mb-2" data-en="Global Node Network" data-ur="عالمی نوڈ نیٹ ورک">Global Node Network</h4>
+                    <div class="badge badge-ai">LIVE SYSTEMS: 24/7</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HQ Bulletins -->
+        <div id="hq-announcements" class="glass-card"
+            style="position: fixed; top: 100px; left: 50%; transform: translateX(-50%); z-index: 9999; padding: 10px 30px; border-radius: 50px; border: 1px solid var(--accent); display: none; background: rgba(0,0,0,0.85); backdrop-filter: blur(15px); color: var(--accent); white-space: nowrap; font-size: 0.9rem; pointer-events: none; box-shadow: 0 0 30px var(--accent-glow);">
+            <!-- Content injected via JS -->
+        </div>
+    </main>
+
+    <!-- Fixed Administration Access Hub -->
+    <div class="admin-access-bar" style="bottom: 70px;">
+        <a href="subhost-portal.html" class="admin-btn">
+            <i class="fas fa-tools text-accent"></i>
+            <span>FACULTY PORT</span>
+        </a>
+        <div style="width: 1px; background: var(--glass-border); height: 20px; align-self: center;"></div>
+        <a href="dashboard.html" class="admin-btn super-host">
+            <i class="fas fa-microchip text-primary"></i>
+            <span>MASTER CORE</span>
+        </a>
+    </div>
+
+    <!-- Final Corporate Footer -->
+    <footer class="section-padding bg-dark" style="border-top: 2px solid var(--primary); padding-bottom: 120px;">
+        <div class="container grid-layout"
+            style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px;">
+            <div>
+                <h3 class="logo mb-3" style="font-size: 1.2rem;">THE ZIA INSTITUTE</h3>
+                <p class="small text-dim">Designing the next century of scholarly excellence and AI integration.</p>
+            </div>
+            <div>
+                <h4 class="mb-3 text-white" data-en="Global Connect" data-ur="عالمی رابطہ">Global Connect</h4>
+                <div class="d-flex gap-2">
+                    <a href="#" class="btn btn-glass btn-sm p-1"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="btn btn-glass btn-sm p-1"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="btn btn-glass btn-sm p-1"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="btn btn-glass btn-sm p-1"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="mb-3 text-white" data-en="Corporate HQ" data-ur="کارپوریٹ ہیڈ کوارٹر">Corporate HQ</h4>
+                <p class="small text-dim"><i class="fas fa-map-marker-alt text-primary"></i> Main Campus, International
+                    Sector<br>HQ Contact: 0342-5929549</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Persistent Global Footer Ticker -->
+    <footer class="footer-bar">
+        <div class="container d-flex justify-between align-center">
+            <div class="ticker-container" style="flex: 1;">
+                <div class="ticker-text" id="global-ticker">WELCOME TO THE ZIA INSTITUTE | HQ: 0342-5929549 | NEW
+                    ADMISSIONS OPEN FOR 2026 | ALL SYSTEMS NORMAL | AI DOMINANCE SECURED</div>
+            </div>
+            <div class="d-flex align-center gap-2 ml-2">
+                <i class="fas fa-phone-alt pulse-icon" style="font-size: 1.2rem;"></i>
+                <a href="tel:03425929549" class="btn btn-ai btn-sm" style="box-shadow: none;">BUY THIS PORTAL:
+                    0342-5929549</a>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .d-flex {
+            display: flex;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .align-center {
+            align-items: center;
+        }
+
+        .gap-1 {
+            gap: 1rem;
+        }
+
+        .gap-2 {
+            gap: 2rem;
+        }
+
+        .p-1-2 {
+            padding: 0.5rem 1rem;
+        }
+
+        .ml-2 {
+            margin-left: 2rem;
+        }
+
+        .bg-dark {
+            background: rgba(0, 0, 0, 0.2);
+        }
+    </style>
+
+    <script>
+        // --- Global Initialization ---
+        window.addEventListener('load', () => {
+            initGlobalState();
+            startInteractiveElements();
+        });
+
+        function initGlobalState() {
+            applyGlobalStyles();
+            checkAdminSession();
+            checkHQBriefing();
+            updateTopWaitingBar();
+        }
+
+        function startInteractiveElements() {
+            startHeroSlider();
+            startQuotesCycle();
+            initializeScrollReveal();
+        }
+
+        // --- Core Logics ---
+        function applyGlobalStyles() {
+            const bg = localStorage.getItem('zia_global_bg');
+            const fontUr = localStorage.getItem('zia_global_font_ur');
+            const fontEn = localStorage.getItem('zia_global_font_en');
+            const lang = localStorage.getItem('zia_global_lang') || 'en';
+
+            if (bg) document.body.style.background = bg;
+            if (fontUr) document.documentElement.style.setProperty('--font-ur', fontUr);
+            if (fontEn) document.documentElement.style.setProperty('--font-en', fontEn);
+
+            document.body.className = `lang-${lang} dark-theme`;
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const text = lang === 'ur' ? el.getAttribute('data-ur') : el.getAttribute('data-en');
+                if (text) el.innerText = text;
+            });
+        }
+
+        function setGlobalLang(lang) {
+            localStorage.setItem('zia_global_lang', lang);
+            location.reload();
+        }
+
+        function checkAdminSession() {
+            const session = localStorage.getItem('zia_super_session');
+            const masterBadge = document.getElementById('host-icon-access');
+            const miniPhoto = document.getElementById('super-mini-photo');
+
+            if (session === 'active' && masterBadge) {
+                masterBadge.style.display = 'block';
+                const photo = localStorage.getItem('zia_super_photo');
+                if (photo && miniPhoto) miniPhoto.src = photo;
+            }
+        }
+
+        function checkHQBriefing() {
+            const announcements = JSON.parse(localStorage.getItem('zia_announcements') || '[]');
+            const bar = document.getElementById('hq-briefing-bar');
+            const text = document.getElementById('hq-briefing-text');
+
+            if (announcements.length > 0 && bar && text) {
+                bar.style.display = 'block';
+                text.innerText = announcements[announcements.length - 1].text;
+            }
+        }
+
+        function updateTopWaitingBar() {
+            const students = JSON.parse(localStorage.getItem('zia_adms_db') || '[]');
+            const faculty = JSON.parse(localStorage.getItem('zia_faculty_db') || '[]');
+            const pending = [...students, ...faculty].filter(x => x.status === 'pending');
+
+            const alertBar = document.getElementById('top-waiting-alert');
+            const content = document.getElementById('top-waiting-content');
+
+            if (pending.length > 0 && alertBar && content) {
+                alertBar.style.display = 'block';
+                const latest = pending[pending.length - 1];
+                content.innerText = `${pending.length} SECTORS IN QUEUE | LATEST INDUCTION: ${latest.name.toUpperCase()}`;
+            } else if (alertBar) {
+                alertBar.style.display = 'none';
+            }
+        }
+
+        // --- Animations & UI ---
+        function startHeroSlider() {
+            const slides = document.querySelectorAll('.slide');
+            if (slides.length <= 1) return;
+            let current = 0;
+            setInterval(() => {
+                slides[current].classList.remove('active');
+                current = (current + 1) % slides.length;
+                slides[current].classList.add('active');
+            }, 8000);
+        }
+
+        const quotes = [
+            "علم کی تلاش ہر مسلمان پر فرض ہے۔",
+            "بہترین انسان وہ ہے جو دوسروں کو فائدہ پہنچائے۔",
+            "وقت کی قدر کرو، گزرا ہوا لمحہ واپس نہیں آتا۔",
+            "سچائی میں نجات ہے اور جھوٹ میں تباہی۔",
+            "ادب پہلا قرینہ ہے محبت کے قرینوں میں۔",
+            "محنت کامیابی کی کنجی ہے۔"
+        ];
+        function startQuotesCycle() {
+            const display = document.getElementById('quote-display');
+            if (!display) return;
+            let index = 0;
+            setInterval(() => {
+                display.classList.remove('active');
+                setTimeout(() => {
+                    index = (index + 1) % quotes.length;
+                    display.innerText = quotes[index];
+                    display.classList.add('active');
+                }, 1000);
+            }, 7000);
+        }
+
+        function initializeScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        function revealElements() {
+            document.querySelectorAll('.reveal').forEach((el, i) => {
+                setTimeout(() => el.classList.add('active'), i * 200);
+            });
+        }
+    </script>
+</body>
+
+</html>

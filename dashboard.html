@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Master Portal | The Zia Institute</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="lang-en dark-theme">
+
+    <!-- Auth Shield: Master Code Protocol -->
+    <div id="auth-shield" class="glass-heavy"
+        style="position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center; text-align:center;">
+        <div class="glass-card" style="max-width: 400px; width: 90%;">
+            <i class="fas fa-microchip fa-4x text-primary mb-4"></i>
+            <h2 class="gradient-text mb-4">MASTER CONTROL UNIT</h2>
+            <div class="form-group mb-4">
+                <input type="password" id="secure-pass" class="paper-input text-center" placeholder="SECRET ACCESS CODE"
+                    style="letter-spacing: 5px;">
+            </div>
+            <button id="auth-btn" class="btn btn-ai w-100 mb-3" onclick="checkSuperLogin()">INITIALIZE PROTOCOL</button>
+            <p id="auth-status" class="small text-dim">VERIFICATION REQUIRED</p>
+        </div>
+    </div>
+
+    <!-- Master Dashboard Layout -->
+    <div id="dash-main" style="display: none; padding-bottom: 80px;">
+        <header class="glass-heavy" style="padding: 1.5rem 0; border-bottom: 1px solid var(--primary);">
+            <div class="container d-flex justify-between align-center">
+                <div class="d-flex align-center gap-2">
+                    <div class="host-badge" id="upload-super-photo" style="width: 50px; height: 50px; cursor: pointer;"
+                        onclick="document.getElementById('super-photo-input').click()">
+                        <img id="super-photo-preview"
+                            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80">
+                        <input type="file" id="super-photo-input" style="display: none;">
+                    </div>
+                    <div>
+                        <h2 class="logo small">SUPER-HOST MASTER</h2>
+                        <span class="badge badge-ai" style="font-size: 0.6rem;">SECURE SESSION ACTIVE</span>
+                    </div>
+                </div>
+                <nav id="master-nav">
+                    <ul class="nav-links">
+                        <li><button class="btn btn-ai btn-sm" data-sec="admissions">ADMISSIONS</button></li>
+                        <li><button class="btn btn-glass btn-sm" data-sec="subhosts">SUB-HOSTS</button></li>
+                        <li><button class="btn btn-glass btn-sm" data-sec="gallery">GALLERY</button></li>
+                        <li><button class="btn btn-glass btn-sm" data-sec="stories">KNOWLEDGE HUB</button></li>
+                        <li><button class="btn btn-glass btn-sm" data-sec="briefing">BRIEFING CORE</button></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <div class="container mt-5">
+            <div class="grid-layout" style="grid-template-columns: 1fr 350px;">
+                <main id="dash-sections">
+                    <!-- Admissions Control -->
+                    <section id="sec-admissions" class="dash-sec">
+                        <div class="d-flex justify-between align-center mb-4">
+                            <h2 class="h2 gradient-text">Academic Queue</h2>
+                            <div class="d-flex gap-1">
+                                <button class="btn btn-ai btn-sm" onclick="setTab('students')">STUDENTS</button>
+                                <button class="btn btn-glass btn-sm" onclick="setTab('faculty')">FACULTY</button>
+                            </div>
+                        </div>
+                        <div id="adm-list-host" class="grid-layout">
+                            <!-- Items Injected -->
+                        </div>
+                    </section>
+
+                    <!-- Sub-Host Management -->
+                    <section id="sec-subhosts" class="dash-sec" style="display: none;">
+                        <div class="d-flex justify-between align-center mb-4">
+                            <h2 class="h2 gradient-text">Sub-Host Hierarchy</h2>
+                            <button class="btn btn-ai btn-sm" onclick="createSubHost()">+ RECRUIT FACULTY</button>
+                        </div>
+                        <div id="subhost-list-host" class="grid-layout">
+                            <!-- Items Injected -->
+                        </div>
+                    </section>
+
+                    <!-- Gallery Management -->
+                    <section id="sec-gallery" class="dash-sec" style="display: none;">
+                        <div class="d-flex justify-between align-center mb-4">
+                            <h2 class="h2 gradient-text">Visual Gallery Control</h2>
+                            <button class="btn btn-ai btn-sm" onclick="addGalleryImage()">+ ADD IMAGE</button>
+                        </div>
+                        <div id="gallery-list-host" class="grid-3">
+                            <!-- Items Injected -->
+                        </div>
+                    </section>
+
+                    <!-- Knowledge Hub (Stories) Management -->
+                    <section id="sec-stories" class="dash-sec" style="display: none;">
+                        <div class="d-flex justify-between align-center mb-4">
+                            <h2 class="h2 gradient-text">Knowledge Hub Manager</h2>
+                            <button class="btn btn-ai btn-sm" onclick="addStory()">+ NEW STORY</button>
+                        </div>
+                        <div id="stories-list-host" class="grid-layout">
+                            <!-- Items Injected -->
+                        </div>
+                    </section>
+                </main>
+
+                <aside>
+                    <!-- Global Briefing Engine -->
+                    <div class="glass-card mb-4">
+                        <h3 class="mb-3 gradient-text">HQ BRAIN CORE</h3>
+                        <textarea id="brief-input" class="paper-input" placeholder="Enter Global Briefing..."
+                            style="width: 100%; border: 1px solid var(--glass-border); border-radius: 10px; margin-bottom: 1rem; color: white"></textarea>
+                        <button class="btn btn-ai w-100" onclick="deployBriefing()">DEPLOY TO NETWORK</button>
+                    </div>
+
+                    <!-- Security Activity Logs -->
+                    <div id="sec-logs" class="glass-card dash-sec-alt">
+                        <h3 class="mb-3 gradient-text"><i class="fas fa-shield-halved"></i> ACTIVITY LOG</h3>
+                        <div id="activity-log-content"
+                            style="max-height: 400px; overflow-y: auto; font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--text-dim);">
+                            <!-- Logs Injected -->
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let failedAttempts = 0;
+        let currentTab = 'students';
+        const body = document.body;
+
+        window.onload = () => {
+            if (localStorage.getItem('zia_super_session') === 'active') {
+                proceed();
+            }
+
+            // --- AI Data Seeding (First-time Load) ---
+            if (!localStorage.getItem('zia_stories_db')) {
+                const initialStories = [
+                    { id: 1, title: "دیانتدار طالب علم", category: "Moral", body: "ایک غریب طالب علم نے راستے میں پڑا ہوا قیمتی بیگ اس کے اصل مالک تک پہنچا دیا، جس پر اسے ادارے کی طرف سے خصوصی اسکالرشپ دی گئی۔", date: "2026-03-01" },
+                    { id: 2, title: "مصنوعی ذہانت کا مستقبل", category: "Science", body: "اے آئی اب صرف خواب نہیں بلکہ حقیقت ہے۔ یہ نظام انسانی زندگی کو آسان بنانے اور پیچیدہ تعلیمی مسائل حل کرنے میں مددگار ثابت ہو رہا ہے۔", date: "2026-03-01" },
+                    { id: 3, title: "وقت کی پابندی", category: "Academic", body: "کامیابی کا پہلا قدم وقت کی درست تنظیم ہے۔ عظیم مفکرین ہمیشہ وقت کی قدر کرتے تھے۔", date: "2026-03-01" }
+                ];
+                localStorage.setItem('zia_stories_db', JSON.stringify(initialStories));
+            }
+
+            if (!localStorage.getItem('zia_gallery_db')) {
+                const initialGallery = [
+                    { url: "https://images.unsplash.com/photo-1523050335102-c89b181665c3?auto=format&fit=crop&w=800&q=80", id: 1 },
+                    { url: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80", id: 2 },
+                    { url: "https://images.unsplash.com/photo-1524178232363-1fb28f74b671?auto=format&fit=crop&w=800&q=80", id: 3 }
+                ];
+                localStorage.setItem('zia_gallery_db', JSON.stringify(initialGallery));
+            }
+
+            loadPhoto();
+            renderDash();
+        };
+
+        function checkSuperLogin() {
+            const pass = document.getElementById('secure-pass').value;
+            if (failedAttempts >= 3) {
+                alert("IP LOCKED: Protocol Tampering Detected. Access Denied.");
+                return;
+            }
+            if (pass === 'ZIA2026') {
+                localStorage.setItem('zia_super_session', 'active');
+                failedAttempts = 0;
+                logEvent('LOGIN', 'SUPER-HOST', 'SUCCESS');
+                proceed();
+            } else {
+                failedAttempts++;
+                logEvent('LOGIN_FAIL', 'UNKNOWN', 'IP_THREAT');
+                alert(`MASTER ACCESS DENIED: ${3 - failedAttempts} attempts remaining.`);
+            }
+        }
+
+        function proceed() {
+            document.getElementById('auth-shield').style.display = 'none';
+            document.getElementById('dash-main').style.display = 'block';
+            body.classList.add('admin-mode-active');
+            renderDash();
+        }
+
+        function logout() {
+            localStorage.removeItem('zia_super_session');
+            window.location.reload();
+        }
+
+        function renderDash() {
+            renderAdmissions();
+            renderSubHosts();
+            renderGallery();
+            renderStories();
+            renderLogs();
+        }
+
+        // --- Gallery Engine ---
+        function addGalleryImage() {
+            const url = prompt("Enter Image URL:");
+            if (!url) return;
+            const db = JSON.parse(localStorage.getItem('zia_gallery_db') || '[]');
+            db.push({ url, id: Date.now() });
+            localStorage.setItem('zia_gallery_db', JSON.stringify(db));
+            logEvent('GALLERY_UPDATE', 'SYSTEM', 'IMAGE_ADDED');
+            renderDash();
+        }
+
+        function deleteGallery(idx) {
+            const db = JSON.parse(localStorage.getItem('zia_gallery_db') || '[]');
+            db.splice(idx, 1);
+            localStorage.setItem('zia_gallery_db', JSON.stringify(db));
+            logEvent('GALLERY_UPDATE', 'SYSTEM', 'IMAGE_REMOVED');
+            renderDash();
+        }
+
+        function renderGallery() {
+            const container = document.getElementById('gallery-list-host');
+            const db = JSON.parse(localStorage.getItem('zia_gallery_db') || '[]');
+            container.innerHTML = db.map((img, i) => `
+                <div class="glass-card mb-2 p-1 text-center">
+                    <img src="${img.url}" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                    <button class="btn btn-red btn-sm w-100 mt-1" onclick="deleteGallery(${i})">DELETE</button>
+                </div>
+            `).join('') || '<p class="text-dim">No visuals in protocol.</p>';
+        }
+
+        // --- Knowledge Hub (Stories) Engine ---
+        function addStory() {
+            const title = prompt("Content Title:");
+            if (!title) return;
+            const category = prompt("Category (Moral/Science/Academic):", "Moral");
+            const body = prompt("Detailed Content / Story:");
+
+            const db = JSON.parse(localStorage.getItem('zia_stories_db') || '[]');
+            db.push({ title, category, body, date: new Date().toLocaleDateString(), id: Date.now() });
+            localStorage.setItem('zia_stories_db', JSON.stringify(db));
+            logEvent('STORY_PUBLISHED', title, category.toUpperCase());
+            renderDash();
+        }
+
+        function deleteStory(idx) {
+            const db = JSON.parse(localStorage.getItem('zia_stories_db') || '[]');
+            db.splice(idx, 1);
+            localStorage.setItem('zia_stories_db', JSON.stringify(db));
+            logEvent('STORY_REMOVED', 'ARCHIVE', 'ERASED');
+            renderDash();
+        }
+
+        function renderStories() {
+            const container = document.getElementById('stories-list-host');
+            const db = JSON.parse(localStorage.getItem('zia_stories_db') || '[]');
+            container.innerHTML = db.map((s, i) => `
+                <div class="glass-card mb-2 p-2 d-flex justify-between align-center">
+                    <div>
+                        <h4 class="mb-0">${s.title}</h4>
+                        <small class="text-accent">${s.category.toUpperCase()} | ${s.date}</small>
+                    </div>
+                    <button class="btn btn-red btn-sm" onclick="deleteStory(${i})"><i class="fas fa-trash"></i></button>
+                </div>
+            `).join('') || '<p class="text-dim">No scholarly articles in hub.</p>';
+        }
+
+        function renderAdmissions() {
+            const container = document.getElementById('adm-list-host');
+            const dbKey = currentTab === 'students' ? 'zia_adms_db' : 'zia_faculty_db';
+            const db = JSON.parse(localStorage.getItem(dbKey) || '[]');
+
+            container.innerHTML = db.map((item, idx) => `
+                <div class="glass-card mb-3 d-flex justify-between align-center p-3 reveal" style="border-left: 5px solid ${item.status === 'pending' ? 'var(--gold)' : item.status === 'accepted' ? 'var(--primary)' : '#ef4444'}">
+                    <div class="d-flex align-center gap-2">
+                        <div class="status-indicator status-${item.status}"></div>
+                        <div>
+                            <h4 class="mb-0">${item.name}</h4>
+                            <small class="text-dim">PHONE: ${item.phone} | STATUS: ${item.status.toUpperCase()}</small>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-1">
+                        <button class="btn btn-ai btn-sm" onclick="updateStatus('${dbKey}', ${idx}, 'accepted')"><i class="fas fa-check"></i></button>
+                        <button class="btn btn-glass btn-sm" style="color: #ef4444" onclick="updateStatus('${dbKey}', ${idx}, 'rejected')"><i class="fas fa-times"></i></button>
+                        <button class="btn btn-glass btn-sm" onclick="removeItem('${dbKey}', ${idx})"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('') || '<p class="text-center text-dim">No records in current protocol.</p>';
+        }
+
+        function updateStatus(dbKey, idx, stat) {
+            const db = JSON.parse(localStorage.getItem(dbKey) || '[]');
+            const item = db[idx];
+            item.status = stat;
+            item.expiryDate = Date.now() + (3 * 24 * 60 * 60 * 1000); // 3-Day Rule
+
+            logEvent('STATUS_UPDATE', item.name, stat.toUpperCase());
+
+            // Auto-SubHost Logic
+            if (dbKey === 'zia_faculty_db' && stat === 'accepted') {
+                const hosts = JSON.parse(localStorage.getItem('zia_hosts_db') || '[]');
+                const code = 'SH-' + Math.floor(1000 + Math.random() * 9000);
+                hosts.push({
+                    code: code,
+                    name: item.name,
+                    assignedClass: 'HQ GATEWAY',
+                    photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80'
+                });
+                localStorage.setItem('zia_hosts_db', JSON.stringify(hosts));
+                alert(`PROMOTED TO SUB-HOST!\nACCESS CODE: ${code}`);
+            }
+
+            localStorage.setItem(dbKey, JSON.stringify(db));
+            renderDash();
+        }
+
+        function renderSubHosts() {
+            const hosts = JSON.parse(localStorage.getItem('zia_hosts_db') || '[]');
+            const container = document.getElementById('subhost-list-host');
+            container.innerHTML = hosts.map((h, i) => `
+                <div class="glass-card mb-2 d-flex justify-between align-center p-2">
+                    <div class="d-flex align-center gap-1">
+                        <img src="${h.photo}" style="width: 40px; height: 40px; border-radius: 50%;">
+                        <div>
+                            <h4 class="mb-0">${h.name || h.code}</h4>
+                            <small class="text-accent">${h.code} | CLASS: ${h.assignedClass}</small>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-1">
+                        <button class="btn btn-glass btn-sm" onclick="copyHostLink('${h.code}')"><i class="fas fa-link"></i> LINK</button>
+                        <button class="btn btn-glass btn-sm" onclick="deleteHost(${i})"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('') || '<p class="text-dim p-2">No Sub-Hosts detected.</p>';
+        }
+
+        function copyHostLink(code) {
+            const url = window.location.origin + window.location.pathname.replace('dashboard.html', 'subhost-portal.html') + '?access=' + code;
+            navigator.clipboard.writeText(url);
+            alert("Secure Link Copied!");
+        }
+
+        function deployBriefing() {
+            const text = document.getElementById('brief-input').value;
+            if (!text) return;
+            const ann = JSON.parse(localStorage.getItem('zia_announcements') || '[]');
+            ann.push({ text, timestamp: new Date().toLocaleString() });
+            localStorage.setItem('zia_announcements', JSON.stringify(ann));
+            document.getElementById('brief-input').value = '';
+            alert("SECURITY BRIEFING DEPLOYED.");
+        }
+
+        function logEvent(type, user, action) {
+            const logs = JSON.parse(localStorage.getItem('zia_activity_logs') || '[]');
+            logs.unshift({ type, user, action, time: new Date().toLocaleTimeString() });
+            localStorage.setItem('zia_activity_logs', JSON.stringify(logs.slice(0, 50)));
+            renderLogs();
+        }
+
+        function renderLogs() {
+            const logs = JSON.parse(localStorage.getItem('zia_activity_logs') || '[]');
+            document.getElementById('activity-log-content').innerHTML = logs.map(l => `
+                <div class="border-bottom pb-1 mb-1">
+                    <span class="text-primary">[${l.time}]</span> ${l.type} - <strong>${l.user}</strong>: ${l.action}
+                </div>
+            `).join('');
+        }
+
+        function createSubHost() {
+            const name = prompt("Enter Faculty Name:");
+            if (!name) return;
+            const customCode = prompt("Design/Enter Secure Code (e.g. ZIA-T1):", "SH-" + Math.floor(1000 + Math.random() * 9000));
+            if (!customCode) return;
+            const cls = prompt("Assign Class Sector:", "HQ GATEWAY");
+
+            const hosts = JSON.parse(localStorage.getItem('zia_hosts_db') || '[]');
+            hosts.push({
+                code: customCode,
+                name: name,
+                assignedClass: cls || 'HQ GATEWAY',
+                photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80',
+                id: Date.now()
+            });
+            localStorage.setItem('zia_hosts_db', JSON.stringify(hosts));
+            logEvent('HOST_CREATED', name, customCode);
+            alert(`SUCCESS: Master Port Created for ${name}.\nCode: ${customCode}`);
+            renderDash();
+        }
+
+        function deleteHost(idx) {
+            if (!confirm("Terminate Sub-Host Access?")) return;
+            const hosts = JSON.parse(localStorage.getItem('zia_hosts_db') || '[]');
+            const h = hosts[idx];
+            logEvent('HOST_DELETED', h.name || h.code, 'TERMINATED');
+            hosts.splice(idx, 1);
+            localStorage.setItem('zia_hosts_db', JSON.stringify(hosts));
+            renderDash();
+        }
+
+        function setTab(t) { currentTab = t; renderDash(); }
+        function removeItem(key, idx) {
+            if (!confirm("Erase entry from protocol?")) return;
+            const db = JSON.parse(localStorage.getItem(key) || '[]');
+            db.splice(idx, 1);
+            localStorage.setItem(key, JSON.stringify(db));
+            renderDash();
+        }
+
+        function loadPhoto() {
+            const photo = localStorage.getItem('zia_super_photo');
+            if (photo) document.getElementById('super-photo-preview').src = photo;
+            document.getElementById('super-photo-input').onchange = (e) => {
+                const r = new FileReader();
+                r.onload = () => { localStorage.setItem('zia_super_photo', r.result); loadPhoto(); };
+                r.readAsDataURL(e.target.files[0]);
+            }
+        }
+
+        // Section Nav Logic
+        document.querySelectorAll('#master-nav button').forEach(btn => {
+            btn.onclick = () => {
+                const s = btn.getAttribute('data-sec');
+                if (s === 'logs') return;
+                document.querySelectorAll('.dash-sec').forEach(section => section.style.display = 'none');
+                document.getElementById('sec-' + s).style.display = 'block';
+                document.querySelectorAll('#master-nav button').forEach(b => b.className = 'btn btn-glass btn-sm');
+                btn.className = 'btn btn-ai btn-sm';
+            }
+        });
+
+    </script>
+</body>
+
+</html>

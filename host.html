@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Host Portal | The Zia Institute</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dark-theme">
+    <nav id="navbar" class="scrolled">
+        <div class="nav-container">
+            <div class="logo"><a href="index.html"><span class="logo-accent">Zia</span> Institute</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="admission.html">Admissions</a></li>
+                <li><a href="host.html" class="active">Host Portal</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="portal-header section-padding" style="text-align: center; margin-top: 50px;">
+        <h1 class="gradient-text">Teacher & Host Portal</h1>
+        <p>Apply to join our elite faculty or manage system requests.</p>
+    </div>
+
+    <div class="container portal-container">
+        <!-- Application Form Section -->
+        <div id="application-section" class="glass-card mb-4">
+            <h2 class="mb-2">Become a Teacher/Host</h2>
+            <form id="host-apply-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="app-name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Educational Status</label>
+                        <input type="text" id="app-edu" placeholder="e.g. Masters in CS, PhD in Math" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Professional Status</label>
+                        <select id="app-role" required>
+                            <option value="">Select Role</option>
+                            <option value="Teacher">Teacher</option>
+                            <option value="Host">Sub-Host</option>
+                            <option value="Assistant">Assistant</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Why join Zia Institute?</label>
+                        <input type="text" id="app-reason" placeholder="Briefly describe your motivation">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3 shine">Submit Application</button>
+            </form>
+            <div id="status-display" class="mt-2" style="display:none;">
+                <p>Application Status: <span id="app-status-indicator" class="status-dot yellow"></span> <span
+                        id="app-status-text">Pending</span></p>
+            </div>
+        </div>
+
+        <!-- Super Host Login Section -->
+        <div class="glass-card mb-4" style="border-color: var(--primary);">
+            <h2 class="mb-2"><i class="fas fa-shield-alt"></i> Super Host Dashboard</h2>
+            <div id="super-host-auth">
+                <p>Enter administrative access code to manage applications.</p>
+                <div class="input-action-group mt-2">
+                    <input type="password" id="super-code" placeholder="Enter Access Code" class="glass-input">
+                    <button id="login-super" class="btn btn-primary">Login</button>
+                </div>
+            </div>
+
+            <div id="super-dashboard" style="display:none;">
+                <h3>Active Applications Management</h3>
+                <div class="table-responsive mt-2">
+                    <table class="glass-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Education & Professional Details</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="application-list">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <button id="logout-super" class="btn btn-outline mt-3">Logout Admin</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .portal-container {
+            padding-bottom: 100px;
+        }
+
+        .mb-2 {
+            margin-bottom: 20px;
+        }
+
+        .mb-4 {
+            margin-bottom: 40px;
+        }
+
+        .mt-2 {
+            margin-top: 20px;
+        }
+
+        .mt-3 {
+            margin-top: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: white;
+            padding: 12px;
+            font-family: inherit;
+        }
+
+        .glass-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .glass-table th,
+        .glass-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .glass-table th {
+            color: var(--primary);
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .status-dot.yellow {
+            background-color: #fbbf24;
+            color: #fbbf24;
+        }
+
+        .status-dot.green {
+            background-color: #10b981;
+            color: #10b981;
+        }
+
+        .status-dot.red {
+            background-color: #ef4444;
+            color: #ef4444;
+        }
+
+        .info-toggle {
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 0.8rem;
+            text-decoration: underline;
+        }
+
+        .hidden-info {
+            display: none;
+            padding-top: 10px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-approve {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 1px solid #10b981;
+        }
+
+        .btn-reject {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid #ef4444;
+        }
+
+        .btn-icon:hover {
+            transform: scale(1.1);
+            filter: brightness(1.2);
+        }
+    </style>
+
+    <script src="script.js"></script>
+    <script>
+        // Specific logic for Host Portal
+        document.getElementById('host-apply-form')?.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('app-name').value;
+            const edu = document.getElementById('app-edu').value;
+            const role = document.getElementById('app-role').value;
+            const reason = document.getElementById('app-reason').value;
+
+            const application = {
+                id: Date.now(),
+                name, edu, role, reason,
+                status: 'pending' // pending, approved, rejected
+            };
+
+            const apps = JSON.parse(localStorage.getItem('zia_host_apps') || '[]');
+            apps.push(application);
+            localStorage.setItem('zia_host_apps', JSON.stringify(apps));
+
+            alert('Application submitted successfully to Super Host!');
+            this.reset();
+            currentApplicantId = application.id;
+            updateStatusDisplay(application);
+        });
+
+        const superCodeInput = document.getElementById('super-code');
+        const superDashboard = document.getElementById('super-dashboard');
+        const superAuth = document.getElementById('super-host-auth');
+
+        document.getElementById('login-super')?.addEventListener('click', () => {
+            if (superCodeInput.value === 'ZIA2026') {
+                superAuth.style.display = 'none';
+                superDashboard.style.display = 'block';
+                loadApplications();
+            } else {
+                alert('Invalid Access Code! Only Super Host can enter.');
+            }
+        });
+
+        function loadApplications() {
+            const list = document.getElementById('application-list');
+            const apps = JSON.parse(localStorage.getItem('zia_host_apps') || '[]');
+            list.innerHTML = '';
+
+            apps.forEach(app => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${app.name}</strong></td>
+                    <td>
+                        <span class="info-toggle" onclick="this.nextElementSibling.style.display = 'block'; this.style.display='none'">View Details</span>
+                        <div class="hidden-info">
+                            <p><strong>Education:</strong> ${app.edu}</p>
+                            <p><strong>Role:</strong> ${app.role}</p>
+                            <p><strong>Motive:</strong> ${app.reason}</p>
+                        </div>
+                    </td>
+                    <td><span class="status-dot ${getStatusClass(app.status)}"></span> ${app.status.toUpperCase()}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn-icon btn-approve" onclick="updateAppStatus(${app.id}, 'approved')"><i class="fas fa-check"></i></button>
+                            <button class="btn-icon btn-reject" onclick="updateAppStatus(${app.id}, 'rejected')"><i class="fas fa-times"></i></button>
+                        </div>
+                    </td>
+                `;
+                list.appendChild(tr);
+            });
+        }
+
+        function getStatusClass(status) {
+            if (status === 'approved') return 'green';
+            if (status === 'rejected') return 'red';
+            return 'yellow';
+        }
+
+        function updateAppStatus(id, newStatus) {
+            let apps = JSON.parse(localStorage.getItem('zia_host_apps') || '[]');
+            apps = apps.map(app => app.id === id ? { ...app, status: newStatus } : app);
+            localStorage.setItem('zia_host_apps', JSON.stringify(apps));
+            loadApplications();
+        }
+
+        document.getElementById('logout-super')?.addEventListener('click', () => {
+            superAuth.style.display = 'block';
+            superDashboard.style.display = 'none';
+            superCodeInput.value = '';
+        });
+    </script>
+</body>
+
+</html>

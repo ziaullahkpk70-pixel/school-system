@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Admission | The Zia Institute</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="lang-en dark-theme">
+
+    <header id="global-nav">
+        <div class="container nav-container">
+            <h1 class="logo">The Zia Institute</h1>
+            <a href="index.html" class="btn btn-glass btn-sm">Return Home</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="book-page reveal">
+            <div class="text-center mb-5">
+                <i class="fas fa-chalkboard-teacher fa-4x text-primary mb-3"></i>
+                <h1 data-en="Faculty Registration Portal" data-ur="اساتذہ رجسٹریشن پورٹل">Faculty Registration Portal
+                </h1>
+                <p class="text-dim" data-en="Join the global elite of AI educators."
+                    data-ur="اے آئی اساتذہ کی عالمی اشرافیہ میں شامل ہوں۔">Join the global elite of AI educators.</p>
+            </div>
+
+            <form id="faculty-form">
+                <div class="form-group mb-4">
+                    <label data-en="Full Name" data-ur="مکمل نام">Full Name</label>
+                    <input type="text" id="faculty-name" class="paper-input" required>
+                </div>
+                <div class="form-group mb-4">
+                    <label data-en="Father's Name" data-ur="والد کا نام">Father's Name</label>
+                    <input type="text" id="faculty-father" class="paper-input" required>
+                </div>
+                <div class="form-group mb-4">
+                    <label data-en="Phone Number" data-ur="فون نمبر">Phone Number</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="faculty-phone" class="paper-input" placeholder="+92 XXX XXXXXXX"
+                            required>
+                    </div>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label data-en="Privacy Control" data-ur="پرائیویسی کنٹرول">Privacy Option</label>
+                    <div class="mt-2">
+                        <label class="small">
+                            <input type="checkbox" id="faculty-privacy"> <span
+                                data-en="Enable Selection Privacy (Skip Photo)"
+                                data-ur="پرائیویسی فعال کریں (تصویر کے بغیر)">Enable Selection Privacy (Skip
+                                Photo)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="fac-age-row" class="form-group mb-4" style="display: none;">
+                    <label data-en="Age (Mandatory if Photo Skipped)" data-ur="عمر (تصویر کے بغیر لازمی ہے)">Age
+                        *</label>
+                    <input type="number" id="faculty-age" class="paper-input">
+                </div>
+
+                <div class="text-center mt-5">
+                    <button type="submit" class="btn btn-ai w-100" data-en="Submit Application"
+                        data-ur="درخواست جمع کروائیں">Submit Application</button>
+                    <p class="small text-muted mt-3"
+                        data-en="Successful applicants will automatically be upgraded to Sub-Host status upon approval."
+                        data-ur="منظوری کے بعد کامیاب درخواست گزاروں کو خودکار طور پر سب ہوسٹ کا درجہ دے دیا جائے گا۔">
+                        Successful applicants will automatically be upgraded to Sub-Host status upon approval.</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function applyGlobalStyles() {
+            const bg = localStorage.getItem('zia_global_bg');
+            const fontUr = localStorage.getItem('zia_global_font_ur');
+            const fontEn = localStorage.getItem('zia_global_font_en');
+            if (bg) document.body.style.background = bg;
+            if (fontUr) document.documentElement.style.setProperty('--font-ur', fontUr);
+            if (fontEn) document.documentElement.style.setProperty('--font-en', fontEn);
+        }
+
+        window.onload = applyGlobalStyles;
+
+        const priv = document.getElementById('faculty-privacy');
+        const ageRow = document.getElementById('fac-age-row');
+        priv.onchange = () => ageRow.style.display = priv.checked ? 'block' : 'none';
+
+        document.getElementById('faculty-form').onsubmit = (e) => {
+            e.preventDefault();
+            const ageVal = document.getElementById('faculty-age').value;
+            if (priv.checked && !ageVal) { alert("Age is mandatory with Privacy Enabled!"); return; }
+
+            const data = {
+                id: Date.now(),
+                name: document.getElementById('faculty-name').value,
+                father: document.getElementById('faculty-father').value,
+                phone: document.getElementById('faculty-phone').value,
+                privacyEnabled: priv.checked,
+                age: ageVal || null,
+                type: 'faculty',
+                status: 'pending',
+                timestamp: new Date().toLocaleString(),
+                expiryDate: null
+            };
+
+            const db = JSON.parse(localStorage.getItem('zia_faculty_db') || '[]');
+            db.push(data);
+            localStorage.setItem('zia_faculty_db', JSON.stringify(db));
+
+            alert("Application Submitted! You are now in the AI Waiting List.");
+            window.location.href = 'waiting-list.html';
+        };
+
+        const savedLang = localStorage.getItem('zia_global_lang');
+        if (savedLang === 'ur') {
+            document.body.classList.add('lang-ur');
+            document.querySelectorAll('[data-en]').forEach(el => el.innerText = el.getAttribute('data-ur'));
+        }
+    </script>
+</body>
+
+</html>

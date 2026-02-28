@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Application | Zia AI Institute</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="lang-en dark-theme">
+    <header>
+        <div class="container nav-container">
+            <div class="logo"><a href="index.html" class="logo">Status Hub</a></div>
+            <nav class="nav-links">
+                <li><a href="index.html">Main Website</a></li>
+                <li><a href="admission.html">Apply Again</a></li>
+            </nav>
+            <button id="lang-btn-s" class="lang-toggle">اردو</button>
+        </div>
+    </header>
+
+    <div class="container section-padding" style="margin-top: 80px;">
+        <!-- Search Interface -->
+        <div id="status-search" class="glass-card" style="max-width: 500px; margin: 0 auto; text-align: center;">
+            <i class="fas fa-search-location fa-3x text-primary mb-2"></i>
+            <h2 data-en="Track Your Application" data-ur="اپنی درخواست ٹریک کریں">Track Your Application</h2>
+            <p class="text-muted mb-2" data-en="Enter the phone number used during registration."
+                data-ur="رجسٹریشن کے وقت استعمال کیا گیا فون نمبر درج کریں۔">Enter the phone number used during
+                registration.</p>
+
+            <div class="form-group">
+                <input type="tel" id="track-phone" placeholder="e.g. +923123456789" class="glass-input text-center"
+                    style="font-size: 1.3rem; letter-spacing: 2px;">
+                <button id="btn-track" class="btn btn-primary w-100 mt-2" data-en="Find My Application"
+                    data-ur="میری درخواست تلاش کریں">Find My Application</button>
+            </div>
+            <p class="small text-muted mt-2" data-en="AI Priority search enabled." data-ur="اے آئی ترجیحی سرچ فعال ہے۔">
+                AI Priority search enabled.</p>
+        </div>
+
+        <!-- Result View (Hidden) -->
+        <div id="status-result" class="reveal mt-2" style="display:none;">
+            <div class="glass-card text-center" style="max-width: 600px; margin: 0 auto;">
+                <div id="ai-status-light" class="ai-light-lg mb-2"></div>
+                <h2 id="res-st-title" class="mb-1">PENDING</h2>
+                <p id="res-desc" class="text-muted mb-2">Your application is in the waiting list. Our AI is currently
+                    evaluating your profile with the Sub-Host.</p>
+
+                <!-- Smart ID Card Section -->
+                <div id="id-card-section"
+                    style="display: none; padding: 20px; border-radius: 15px; background: rgba(0,0,0,0.3); border: 1px dashed var(--primary);">
+                    <div class="zia-id-card text-left" id="zia-id-card">
+                        <div class="card-top"
+                            style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary); padding-bottom: 10px;">
+                            <div class="logo">Zia AI Scholar</div>
+                            <span class="badge" style="background: var(--primary); color: white;">ACTIVE MEMBER</span>
+                        </div>
+                        <div class="card-mid mt-2" style="display: flex; gap: 20px; align-items: center;">
+                            <div class="p-photo"><i class="fas fa-user-shield fa-4x text-muted"></i></div>
+                            <div class="p-info">
+                                <h3 id="card-name" style="font-size: 1.5rem;">Student Name</h3>
+                                <p id="card-class" class="badge mt-3">Class: FSC</p>
+                                <p class="mt-2" style="font-size: 0.8rem; color: var(--text-muted);">Roll: <span
+                                        id="card-roll" style="color: white; font-weight: 700;">ZIA-7832</span></p>
+                            </div>
+                        </div>
+                        <div class="card-bot mt-2"
+                            style="display: flex; justify-content: space-between; border-top: 1px solid var(--glass-border); padding-top: 10px;">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=50x50&data=VERIFIED-STUDENT"
+                                alt="QR">
+                            <span class="small" style="font-size: 0.6rem; opacity: 0.5;">Franchise Ready | Zia
+                                Institute</span>
+                        </div>
+                    </div>
+                    <button onclick="window.print()" class="btn btn-outline btn-sm w-100 mt-2"><i
+                            class="fas fa-print"></i> Download Smart Card</button>
+                    <button id="fee-voucher-btn" class="btn btn-primary btn-sm w-100 mt-2"><i
+                            class="fas fa-file-invoice-dollar"></i> Get Fee Voucher</button>
+                </div>
+
+                <div id="rejected-msg" style="display:none;" class="text-red">
+                    <p data-en="Sorry, you were not selected for this session."
+                        data-ur="معذرت، اس سیشن کے لیے آپ کا انتخاب نہیں ہو سکا۔">Sorry, you were not selected for this
+                        session.</p>
+                </div>
+
+                <button onclick="location.reload()" class="btn btn-outline btn-sm mt-3">Search Another</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .ai-light-lg {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 0 auto;
+            box-shadow: 0 0 20px currentColor;
+        }
+
+        .light-lg-green {
+            background: var(--status-green);
+            color: var(--status-green);
+        }
+
+        .light-lg-yellow {
+            background: var(--status-yellow);
+            color: var(--status-yellow);
+        }
+
+        .light-lg-red {
+            background: var(--status-red);
+            color: var(--status-red);
+        }
+
+        .zia-id-card {
+            background: #0f172a;
+            border: 1px solid var(--primary);
+            padding: 25px;
+            border-radius: 20px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .zia-id-card h3 {
+            color: white;
+        }
+
+        .text-red {
+            color: var(--status-red);
+            font-weight: 700;
+        }
+
+        .w-100 {
+            width: 100%;
+            display: block;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            #zia-id-card,
+            #zia-id-card * {
+                visibility: visible;
+            }
+
+            #zia-id-card {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 400px;
+                border: 1px solid #000;
+                color: black !important;
+                background: white !important;
+            }
+
+            #zia-id-card h3,
+            #zia-id-card p,
+            #zia-id-card span {
+                color: black !important;
+            }
+        }
+    </style>
+
+    <script src="script.js"></script>
+    <script>
+        const body = document.body;
+        document.getElementById('lang-btn-s').onclick = () => {
+            const isEng = body.classList.contains('lang-en');
+            body.classList.toggle('lang-en');
+            body.classList.toggle('lang-ur');
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.innerText = isEng ? el.getAttribute('data-ur') : el.getAttribute('data-en');
+            });
+        };
+
+        document.getElementById('btn-track').onclick = () => {
+            const phone = document.getElementById('track-phone').value.trim();
+            const adms = JSON.parse(localStorage.getItem('zia_adms_db') || '[]');
+            const student = adms.find(s => s.phone === phone);
+
+            if (!student) { alert('No Record Found with this Phone Number.'); return; }
+
+            document.getElementById('status-search').style.display = 'none';
+            document.getElementById('status-result').style.display = 'block';
+
+            const light = document.getElementById('ai-status-light');
+            const title = document.getElementById('res-st-title');
+            const desc = document.getElementById('res-desc');
+            const idCard = document.getElementById('id-card-section');
+            const rejectedMsg = document.getElementById('rejected-msg');
+
+            if (student.status === 'accepted') {
+                light.className = 'ai-light-lg light-lg-green';
+                title.innerText = 'ACCEPTED';
+                title.style.color = 'var(--status-green)';
+                desc.innerText = 'Congratulations Professor/Student! You are officially part of Zia Institute.';
+                idCard.style.display = 'block';
+                document.getElementById('card-name').innerText = student.name;
+                document.getElementById('card-class').innerText = student.stuClass;
+                document.getElementById('card-roll').innerText = 'ZIA-' + student.id.toString().slice(-4);
+            } else if (student.status === 'rejected') {
+                light.className = 'ai-light-lg light-lg-red';
+                title.innerText = 'REJECTED';
+                title.style.color = 'var(--status-red)';
+                desc.innerText = 'We regret to inform you that the Sub-Host declined the request based on AI Ranking.';
+                rejectedMsg.style.display = 'block';
+            } else {
+                light.className = 'ai-light-lg light-lg-yellow';
+                title.innerText = 'PENDING';
+                title.style.color = 'var(--status-yellow)';
+                desc.innerText = 'You are currently in the AI-Powered Waiting List for ' + student.stuClass + '. Sub-Host is reviewing your data.';
+            }
+        };
+
+        document.getElementById('fee-voucher-btn').onclick = () => alert('Fee Voucher Module: AI is calculating your fee for session 2024-25. Please download later.');
+
+    </script>
+</body>
+
+</html>

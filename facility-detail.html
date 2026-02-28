@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facility Detail | The Zia Institute</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="lang-en dark-theme">
+    <header>
+        <div class="container nav-container">
+            <div class="logo"><a href="index.html" class="logo">Zia Info Hub</a></div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="#benefits">Benefits</a>
+                <a href="admission.html">Join Us</a>
+            </nav>
+            <button id="lang-toggle-fac" class="lang-toggle">اردو</button>
+        </div>
+    </header>
+
+    <div class="container section-padding" style="margin-top: 80px;">
+        <div id="detail-content" class="reveal">
+            <!-- Dynamic Content Load -->
+            <div class="glass-card mb-5">
+                <div id="fac-icon" class="mb-3"></div>
+                <h1 id="fac-title" class="gradient-text mb-3">Facility Title</h1>
+                <p id="fac-desc" class="lead text-muted">Loading description...</p>
+            </div>
+
+            <div class="grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                <div class="glass-card">
+                    <h3 data-en="Why it matters?" data-ur="یہ کیوں ضروری ہے؟">Why it matters?</h3>
+                    <p id="fac-why" class="mt-2 text-muted">Loading info...</p>
+                </div>
+                <div class="glass-card">
+                    <h3 data-en="Future Opportunities" data-ur="مستقبل کے مواقع">Future Opportunities</h3>
+                    <p id="fac-future" class="mt-2 text-muted">Loading opportunities...</p>
+                </div>
+            </div>
+
+            <div class="mt-5 text-center">
+                <a href="admission.html" class="btn btn-primary btn-lg" data-en="Start Your Journey"
+                    data-ur="اپنا سفر شروع کریں">Start Your Journey</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const data = {
+            lab: {
+                title_en: "Advanced Science Lab", title_ur: "جدید سائنس لیب",
+                icon: "fas fa-microscope",
+                desc_en: "Imagine a place where you can see the tiny cells of life and the reaction of chemicals with your own eyes. Our lab is designed to make science fun and easy to understand for everyone.",
+                desc_ur: "ایک ایسی جگہ کا تصور کریں جہاں آپ زندگی کے ننھے خلیات اور کیمیکلز کے رد عمل کو اپنی آنکھوں سے دیکھ سکیں۔ ہماری لیب سائنس کو ہر ایک کے لیے تفریحی اور سمجھنے میں آسان بنانے کے لیے بنائی گئی ہے۔",
+                why_en: "Theory tells us what happens, but practical shows us HOW it happens. This facility helps students remember concepts for life.",
+                why_ur: "تھیوری ہمیں بتاتی ہے کہ کیا ہوتا ہے، لیکن پریکٹیکل ہمیں دکھاتا ہے کہ یہ کیسے ہوتا ہے۔ یہ سہولت طلباء کو زندگی بھر کے تصورات کو یاد رکھنے میں مدد دیتی ہے۔",
+                future_en: "Students can become world-class Scientists, Doctors, and Researchers.",
+                future_ur: "طلباء عالمی معیار کے سائنسدان، ڈاکٹر اور محقق بن سکتے ہیں۔"
+            },
+            tech: {
+                title_en: "AI & Tech Center", title_ur: "اے آئی اور ٹیک سنٹر",
+                icon: "fas fa-laptop-code",
+                desc_en: "Step into the world of robots and intelligence. Here, you learn how computers think and how you can build the apps of the future.",
+                desc_ur: "روبوٹس اور ذہانت کی دنیا میں قدم رکھیں۔ یہاں، آپ سیکھتے ہیں کہ کمپیوٹر کیسے سوچتے ہیں اور آپ مستقبل کی ایپس کیسے بنا سکتے ہیں۔",
+                why_en: "The world is moving towards AI. Learning tech today means owning the future tomorrow.",
+                why_ur: "دنیا اے آئی کی طرف بڑھ رہی ہے۔ آج ٹیک سیکھنے کا مطلب کل کے مستقبل کا مالک ہونا ہے۔",
+                future_en: "Become an AI Engineer, Software Architect, or Tech Entrepreneur.",
+                future_ur: "اے آئی انجینئر، سافٹ ویئر آرکیٹیکٹ، یا ٹیک انٹرپرینیور بنیں۔"
+            },
+            library: {
+                title_en: "Smart Digital Library", title_ur: "سمارٹ ڈیجیٹل لائبریری",
+                icon: "fas fa-book-reader",
+                desc_en: "Not just books, but a gateway to every database in the world. Enjoy quiet, peaceful reading with high-speed internet and digital tablets.",
+                desc_ur: "صرف کتابیں ہی نہیں، بلکہ دنیا کے ہر ڈیٹا بیس کا ایک گیٹ وے۔ تیز رفتار انٹرنیٹ اور ڈیجیٹل ٹیبلٹس کے ساتھ خاموش، پرامن مطالعہ کا لطف اٹھائیں۔",
+                why_en: "Knowledge is power. Having access to the right resources at the right time is half the battle won.",
+                why_ur: "علم طاقت ہے۔ صحیح وقت پر صحیح وسائل تک رسائی آدھی جنگ جیت لیتی ہے۔",
+                future_en: "Perfect for future Authors, Academics, and Global Policy makers.",
+                future_ur: "مستقبل کے مصنفین، ماہرین تعلیم، اور عالمی پالیسی سازوں کے لیے بہترین۔"
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id') || 'lab';
+        const item = data[id];
+
+        function updateUI() {
+            const isEng = document.body.classList.contains('lang-en');
+            document.getElementById('fac-title').innerText = isEng ? item.title_en : item.title_ur;
+            document.getElementById('fac-desc').innerText = isEng ? item.desc_en : item.desc_ur;
+            document.getElementById('fac-why').innerText = isEng ? item.why_en : item.why_ur;
+            document.getElementById('fac-future').innerText = isEng ? item.future_en : item.future_ur;
+            document.getElementById('fac-icon').innerHTML = `<i class="${item.icon} fa-5x text-primary shadow-glow"></i>`;
+
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.innerText = isEng ? el.getAttribute('data-en') : el.getAttribute('data-ur');
+            });
+        }
+
+        document.getElementById('lang-toggle-fac').addEventListener('click', () => {
+            document.body.classList.toggle('lang-en');
+            document.body.classList.toggle('lang-ur');
+            updateUI();
+        });
+
+        window.onload = updateUI;
+    </script>
+    <style>
+        .shadow-glow {
+            filter: drop-shadow(0 0 10px var(--primary-glow));
+        }
+
+        .lead {
+            font-size: 1.4rem;
+            font-weight: 300;
+        }
+    </style>
+</body>
+
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Exam Board | Zia Institute</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="lang-en dark-theme">
+
+    <div class="container" style="margin-top: 20vh;">
+        <div class="book-page reveal text-center" style="max-width: 600px;">
+            <i class="fas fa-brain fa-4x text-accent mb-3"></i>
+            <h1 data-en="AI Exam Board Access" data-ur="اے آئی ایگزام بورڈ">AI Exam Board Access</h1>
+            <p class="mb-5 text-dim" data-en="Enter Official ID/Roll Number for real-time validation."
+                data-ur="فوری تصدیق کے لیے آفیشل آئی ڈی یا رول نمبر درج کریں۔">Enter Official ID/Roll Number for
+                real-time validation.</p>
+
+            <div class="form-group text-left" style="text-align: left;">
+                <label data-en="Official Roll Number / ID" data-ur="آفیشل رول نمبر / آئی ڈی">Official Roll Number / ID
+                    *</label>
+                <input type="text" id="roll-num" placeholder="e.g. 1708234" class="paper-input text-center"
+                    style="font-size: 1.5rem; border-color: var(--accent);">
+            </div>
+
+            <button id="access-btn" class="btn btn-ai w-100" style="width: 100%; justify-content: center;"
+                data-en="Verify & Portal Access" data-ur="تصدیق اور پورٹل تک رسائی">Verify & Portal Access</button>
+
+            <div class="disclaimer mt-5 p-3 glass-card" style="border-color: var(--status-yellow);">
+                <p class="small text-muted"
+                    data-en="AI Security Engine: Validating credentials against Super Host Master List."
+                    data-ur="اے آئی سیکیورٹی انجن: سپر ہوسٹ لسٹ کے خلاف رول نمبر کی تصدیق جاری ہے۔">AI Security Engine:
+                    Validating credentials against Super Host Master List.</p>
+            </div>
+
+            <a href="index.html" class="btn btn-glass mt-2" data-en="Back to Home" data-ur="ہوم پر واپس جائیں">Back to
+                Home</a>
+        </div>
+    </div>
+
+    <script>
+        const body = document.body;
+        const rollInput = document.getElementById('roll-num');
+        const accessBtn = document.getElementById('access-btn');
+
+        accessBtn.onclick = () => {
+            const roll = rollInput.value.trim();
+            if (!roll) { alert("Please enter a Roll Number."); return; }
+
+            // AI Roll Number Verification logic
+            const db = JSON.parse(localStorage.getItem('zia_adms_db') || '[]');
+            const student = db.find(s => s.id.toString().includes(roll) && s.status === 'accepted');
+
+            if (student) {
+                sessionStorage.setItem('current_exam_user', JSON.stringify(student));
+                window.location.href = 'exam-portal.html';
+            } else {
+                alert("Access Denied: Roll Number not found or admission is still PENDING. Please contact Super Host.");
+            }
+        };
+
+        // Language Initialization
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('zia_global_lang');
+            if (saved === 'ur') {
+                body.className = 'lang-ur dark-theme';
+                document.querySelectorAll('[data-en]').forEach(el => {
+                    el.innerText = el.getAttribute('data-ur');
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
